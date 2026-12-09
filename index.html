@@ -17,6 +17,7 @@
       --danger: #ef4444;
       --success: #7bd88f;
       --success-text: #112617;
+      --warning: #f59e0b;
       --border-subtle: rgba(255, 255, 255, 0.05);
 
       --shadow-light: rgba(255, 255, 255, 0.055);
@@ -45,6 +46,7 @@
       --icon-size: 64px;
       --icon-cols: auto;
       --backdrop-blur: 8px;
+      --shell-blur: 0px;
     }
 
     *, *::before, *::after {
@@ -68,13 +70,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      justify-content: space-between;
+      gap: 10px;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     }
 
     .neu-raised {
       background: var(--surface);
       border: 1px solid var(--neon-border, var(--border-subtle));
+      backdrop-filter: blur(var(--shell-blur));
+      -webkit-backdrop-filter: blur(var(--shell-blur));
       box-shadow:
         calc(var(--shadow-depth) * -1) calc(var(--shadow-depth) * -1) var(--shadow-blur) var(--shadow-light),
         var(--shadow-depth) var(--shadow-depth) var(--shadow-blur) var(--shadow-dark),
@@ -89,6 +97,8 @@
       font-family: var(--font-family);
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       touch-action: manipulation;
       box-shadow:
         calc(var(--shadow-depth) * -0.75) calc(var(--shadow-depth) * -0.75) calc(var(--shadow-blur) * 0.85) var(--shadow-light),
@@ -125,6 +135,74 @@
         var(--neon-inset-shadow, inset 0 0 0 transparent);
     }
 
+    /* Статус-бар Мини-ОС */
+    .os-statusbar {
+      width: min(100%, var(--menu-width));
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      z-index: 2;
+      transition: width 0.2s ease;
+    }
+
+    .os-status-left, .os-status-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .os-clock {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .os-net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 6px var(--success);
+      flex-shrink: 0;
+    }
+
+    .os-net-dot.offline {
+      background: var(--danger);
+      box-shadow: 0 0 6px var(--danger);
+    }
+
+    .os-tasks-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--neon-border, var(--border-subtle));
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-family);
+    }
+
+    .os-main-stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
     /* Главное окно Меню и окно Категории */
     .menu-shell {
       width: min(100%, var(--menu-width));
@@ -142,8 +220,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 2px 4px;
+      gap: 8px;
+      padding: 2px 2px;
     }
 
     .menu-title-wrap {
@@ -165,6 +243,14 @@
       flex-shrink: 0;
       font-size: 16px;
       line-height: 1;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .menu-back-btn.dnd-back-target {
+      transform: scale(1.16);
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 14px var(--accent) !important;
+      color: var(--accent);
     }
 
     .menu-title {
@@ -185,7 +271,7 @@
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 2px 5px;
+      padding: 2px 4px;
       font-size: 14px;
       line-height: 1;
       opacity: 0.55;
@@ -213,13 +299,13 @@
     .menu-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
     .icon-circle-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -229,8 +315,8 @@
     }
 
     .icon-circle-btn svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       display: block;
     }
 
@@ -243,6 +329,65 @@
       border-radius: 50%;
       background: var(--success);
       box-shadow: 0 0 6px var(--success);
+    }
+
+    /* Нижний Док Мини-ОС */
+    .os-dock {
+      width: min(100%, var(--menu-width));
+      border-radius: calc(var(--radius) * 1.45);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      z-index: 2;
+      transition: width 0.2s ease;
+    }
+
+    .dock-item-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: calc(var(--radius) * 0.95);
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .dock-item-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: calc(var(--radius) * 0.65);
+      display: block;
+      pointer-events: none;
+    }
+
+    .dock-item-btn .tile-icon-emoji {
+      font-size: 23px;
+    }
+
+    .dock-running-dot {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border-subtle);
+      margin: 0 2px;
     }
 
     /* Режим СПИСОК */
@@ -276,6 +421,7 @@
       gap: 12px;
       min-height: 48px;
       word-break: break-word;
+      position: relative;
     }
 
     .menu-item-left {
@@ -284,6 +430,33 @@
       gap: 12px;
       min-width: 0;
       flex: 1;
+    }
+
+    .menu-item-text-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+      gap: 2px;
+    }
+
+    .menu-item-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      text-transform: none;
+      text-shadow: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .menu-item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .list-item-icon {
@@ -360,8 +533,11 @@
       font-family: var(--font-family);
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       touch-action: manipulation;
       min-width: 0;
+      position: relative;
       transition: transform 0.14s ease;
     }
 
@@ -392,6 +568,7 @@
       border-radius: calc(var(--radius) * 1.15);
       filter: drop-shadow(0 4px 8px var(--shadow-dark)) drop-shadow(0 0 var(--neon-icon-blur, 0px) var(--neon-icon-color, transparent));
       display: block;
+      pointer-events: none;
     }
 
     .tile-icon-emoji {
@@ -440,6 +617,123 @@
       text-overflow: ellipsis;
       line-height: 1.25;
     }
+    
+    /* Бейджи и индикаторы на элементах */
+    .item-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .menu-item-btn .item-badge {
+      position: static;
+      top: auto;
+      right: auto;
+    }
+
+    .item-lock-badge {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-subtle);
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .tile-running-dot {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    /* Перетаскивание (Drag & Drop) */
+    .dnd-active-container {
+      touch-action: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
+    .dnd-placeholder {
+      opacity: 0.22 !important;
+      transform: scale(0.95) !important;
+      pointer-events: none !important;
+      transition: transform 0.15s ease, opacity 0.15s ease !important;
+    }
+
+    .dnd-clone {
+      position: fixed !important;
+      z-index: 9999 !important;
+      pointer-events: none !important;
+      margin: 0 !important;
+      transform: scale(1.06) !important;
+      opacity: 0.96 !important;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5)) !important;
+      transition: none !important;
+      cursor: grabbing !important;
+    }
+
+    .dnd-folder-target .tile-icon-box,
+    .menu-item-btn.dnd-folder-target {
+      outline: 2px solid var(--accent) !important;
+      box-shadow: 0 0 18px var(--accent) !important;
+      transform: scale(1.08) !important;
+    }
+
+    .manage-drag-handle {
+      width: 28px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      font-size: 14px;
+      letter-spacing: -1px;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .manage-drag-handle:hover {
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+
+    .manage-drag-handle:active {
+      cursor: grabbing;
+    }
 
     .empty-menu-state {
       grid-column: 1 / -1;
@@ -486,7 +780,7 @@
       align-items: center;
       justify-content: center;
       padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
-      z-index: 100;
+      z-index: 250;
     }
 
     .modal-backdrop.open {
@@ -529,7 +823,7 @@
 
     .modal-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -735,7 +1029,7 @@
       box-shadow: 0 0 8px var(--neon-preview, #00aaff), 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
-    /* Блок настройки неоновой подсветки */
+    /* Блок настройки неоновой подсветки и обоев */
     .neon-box {
       padding: 12px;
       border-radius: var(--radius);
@@ -744,13 +1038,13 @@
       gap: 11px;
     }
 
-    .neon-presets-grid {
+    .neon-presets-grid, .wallpaper-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .neon-chip {
+    .neon-chip, .wallpaper-chip {
       padding: 8px 8px;
       border-radius: calc(var(--radius) * 0.75);
       display: flex;
@@ -762,11 +1056,11 @@
       border: 1.5px solid transparent;
     }
 
-    .neon-chip.active {
+    .neon-chip.active, .wallpaper-chip.active {
       border-color: var(--accent);
     }
 
-    .neon-dot {
+    .neon-dot, .wallpaper-swatch {
       width: 14px;
       height: 14px;
       border-radius: 50%;
@@ -954,9 +1248,9 @@
 
     .manage-row {
       display: grid;
-      grid-template-columns: 1fr auto auto auto auto auto;
+      grid-template-columns: auto 1fr auto auto auto auto auto auto;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
     }
 
     .manage-title-box {
@@ -1013,8 +1307,8 @@
     }
 
     .mini-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       display: inline-flex;
       align-items: center;
@@ -1042,7 +1336,17 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    /* Блок выбора иконки и настроек категории */
+    .storage-info-bar {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Блок выбора иконки, SVG-библиотека и настройки категории */
     .icon-editor-box {
       display: grid;
       grid-template-columns: 64px 1fr;
@@ -1077,8 +1381,33 @@
 
     .icon-btns-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    .svg-lib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 8px;
+      max-height: 46dvh;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .svg-lib-btn {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px;
+      border-radius: calc(var(--radius) * 0.8);
+    }
+
+    .svg-lib-btn svg {
+      width: 24px;
+      height: 24px;
     }
 
     .cat-override-box {
@@ -1120,6 +1449,79 @@
       margin-top: 4px;
     }
 
+    /* Поиск, Диспетчер задач и Action Sheet */
+    .search-results-list, .task-list, .action-sheet-list, .error-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-result-row {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+    }
+
+    .search-result-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+      gap: 2px;
+    }
+
+    .search-result-title {
+      font-size: 14px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .search-result-path {
+      font-size: 11px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .task-card {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .task-card-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .action-sheet-btn {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .action-sheet-btn.danger {
+      color: var(--danger);
+    }
+
+    /* Пароль, Сейф и PIN-клавиатура */
     .password-card {
       width: min(100%, 380px);
       padding: 24px 22px;
@@ -1127,7 +1529,7 @@
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .password-desc {
@@ -1137,6 +1539,48 @@
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      min-height: 18px;
+      align-items: center;
+    }
+
+    .pin-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      transform: scale(1.1);
+    }
+
+    .pin-pad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 260px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .pin-key {
+      height: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: calc(var(--radius) * 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-ok-green {
@@ -1155,7 +1599,7 @@
       position: fixed;
       inset: 0;
       background: var(--bg);
-      z-index: 300;
+      z-index: 400;
       display: none;
       align-items: center;
       justify-content: center;
@@ -1171,7 +1615,7 @@
       min-height: 16px;
     }
 
-    /* Рабочая область запущенного блока */
+    /* Рабочая область запущенных блоков */
     .block-workspace {
       position: fixed;
       inset: 0;
@@ -1187,12 +1631,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       padding: max(8px, env(safe-area-inset-top)) 10px 8px;
       background: var(--surface);
       border-bottom: 1px solid var(--neon-border, var(--border-subtle));
       min-height: 52px;
       flex-shrink: 0;
+    }
+
+    .block-workspace.fullscreen .workspace-topbar {
+      display: none;
     }
 
     .workspace-title {
@@ -1208,22 +1656,68 @@
     }
 
     .workspace-btn {
-      padding: 8px 11px;
+      padding: 7px 10px;
       font-size: 13px;
       font-weight: 600;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
-    .workspace-frame {
+    .workspace-err-btn {
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .workspace-frames-host {
       flex: 1;
+      width: 100%;
+      position: relative;
+      min-height: 0;
+    }
+
+    .workspace-frame {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: none;
       background: var(--bg);
+      display: none;
+    }
+
+    .workspace-frame.active {
+      display: block;
+    }
+
+    .workspace-floating-pill {
+      position: fixed;
+      right: 14px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 220;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      opacity: 0.88;
+      touch-action: none;
+    }
+
+    .block-workspace.fullscreen .workspace-floating-pill {
+      display: flex;
+    }
+
+    .error-log-item {
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--danger);
+      word-break: break-word;
     }
 
     .toast {
@@ -1256,10 +1750,11 @@
       .menu-shell { padding: 16px 12px; }
       .modal-header { padding: 15px 16px 12px; }
       .modal-body { padding: 14px 16px 18px; }
-      .manage-row { gap: 5px; }
-      .mini-btn { width: 29px; height: 29px; }
+      .manage-row { gap: 4px; }
+      .mini-btn { width: 27px; height: 27px; font-size: 11px; }
+      .manage-drag-handle { width: 22px; height: 27px; }
       .themes-grid { grid-template-columns: repeat(2, 1fr); }
-      .neon-presets-grid { grid-template-columns: repeat(2, 1fr); }
+      .neon-presets-grid, .wallpaper-grid { grid-template-columns: repeat(2, 1fr); }
       .icon-editor-box { grid-template-columns: 56px 1fr; }
       .icon-preview-slot { width: 56px; height: 56px; }
     }
@@ -1281,46 +1776,72 @@
       -webkit-user-select: none;
     }
   </style>
-
 </head>
+
 <body>
 
-  <!-- Главное меню / Окно категории -->
-  <main class="menu-shell neu-raised" id="menu-shell">
-    <header class="menu-header">
-      <div class="menu-title-wrap">
-        <button type="button" class="neu-btn menu-back-btn" id="btn-cat-back" title="Назад в меню" aria-label="Назад" style="display:none;">←</button>
-        <h1 class="menu-title" id="menu-title-display" title="Нажмите, чтобы изменить название">МЕНЮ</h1>
-        <input type="text" class="neu-inset menu-title-input" id="menu-title-inline" placeholder="МЕНЮ" style="display:none;" />
-        <button type="button" class="menu-title-edit-btn" id="btn-edit-menu-title" title="Изменить название" aria-label="Изменить название">✎</button>
-      </div>
-      <div class="menu-actions">
-        <button class="neu-btn icon-circle-btn" id="btn-password" title="Защита паролем" aria-label="Защита паролем">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="7.5" cy="15.5" r="4.5"></circle>
-            <path d="m21 2-9.6 9.6"></path>
-            <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
-          </svg>
-          <span class="key-active-dot" id="key-active-dot" style="display: none;"></span>
-        </button>
+  <!-- Верхний системный статус-бар Мини-ОС -->
+  <div class="os-statusbar neu-raised" id="os-statusbar">
+    <div class="os-status-left">
+      <span class="os-net-dot" id="os-net-dot" title="Статус сети"></span>
+      <span class="os-clock" id="os-clock">12:00</span>
+      <span id="os-date">--.--</span>
+    </div>
+    <div class="os-status-right">
+      <button type="button" class="os-tasks-pill" id="os-tasks-pill" style="display:none;" title="Открытые окна">⧉ <span id="os-tasks-count">0</span></button>
+      <span id="os-mem-lbl" title="Занято памяти">0 КБ</span>
+      <span id="os-lock-badge" style="display:none;" title="Установлен пароль/PIN">🔒</span>
+    </div>
+  </div>
 
-        <button class="neu-btn icon-circle-btn" id="btn-quick-theme" title="Переключить тему" aria-label="Переключить тему">
-          <svg id="theme-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-        </button>
+  <!-- Центральная область -->
+  <div class="os-main-stage">
+    <main class="menu-shell neu-raised" id="menu-shell">
+      <header class="menu-header">
+        <div class="menu-title-wrap">
+          <button type="button" class="neu-btn menu-back-btn" id="btn-cat-back" title="Назад в меню" aria-label="Назад" style="display:none;">←</button>
+          <h1 class="menu-title" id="menu-title-display" title="Нажмите, чтобы изменить название">МЕНЮ</h1>
+          <input type="text" class="neu-inset menu-title-input" id="menu-title-inline" placeholder="МЕНЮ" style="display:none;" />
+          <button type="button" class="menu-title-edit-btn" id="btn-edit-menu-title" title="Изменить название" aria-label="Изменить название">✎</button>
+        </div>
+        <div class="menu-actions">
+          <button class="neu-btn icon-circle-btn" id="btn-search" title="Глобальный поиск" aria-label="Поиск">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
 
-        <button class="neu-btn icon-circle-btn" id="btn-settings" title="Настройки" aria-label="Настройки">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
-          </svg>
-        </button>
-      </div>
-    </header>
+          <button class="neu-btn icon-circle-btn" id="btn-password" title="Защита паролем / PIN" aria-label="Защита паролем">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7.5" cy="15.5" r="4.5"></circle>
+              <path d="m21 2-9.6 9.6"></path>
+              <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+            </svg>
+            <span class="key-active-dot" id="key-active-dot" style="display: none;"></span>
+          </button>
 
-    <section class="menu-list" id="menu-list"></section>
-  </main>
+          <button class="neu-btn icon-circle-btn" id="btn-quick-theme" title="Переключить тему" aria-label="Переключить тему">
+            <svg id="theme-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <button class="neu-btn icon-circle-btn" id="btn-settings" title="Настройки" aria-label="Настройки">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="menu-list" id="menu-list"></section>
+    </main>
+  </div>
+
+  <!-- Нижний Док Мини-ОС -->
+  <nav class="os-dock neu-raised" id="os-dock" aria-label="Панель быстрого доступа" style="display:none;"></nav>
 
   <!-- Модальное окно НАСТРОЙКИ -->
   <div class="modal-backdrop" id="settings-modal">
@@ -1397,8 +1918,36 @@
           </div>
 
           <div class="setting-group">
+            <div class="setting-label">ЭЛЕМЕНТЫ МИНИ-ОС</div>
+            <label class="check-row">
+              <input type="checkbox" id="inp-show-statusbar" class="custom-check" />
+              <span>ВЕРХНИЙ СТАТУС-БАР (ЧАСЫ, СЕТЬ, ОКНА)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="inp-show-dock" class="custom-check" />
+              <span>НИЖНИЙ ДОК (ЗАКРЕПЛЁННЫЕ И ЗАПУЩЕННЫЕ)</span>
+            </label>
+          </div>
+
+          <div class="setting-group">
             <div class="setting-label">ТЕМА ОФОРМЛЕНИЯ (7 ТЕМ)</div>
             <div class="themes-grid" id="themes-grid"></div>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-label">ОБОИ РАБОЧЕГО СТОЛА И СТЕКЛО</div>
+            <div class="neu-inset neon-box">
+              <div class="wallpaper-grid" id="wallpaper-presets-grid"></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="neu-btn btn-secondary" id="btn-upload-wallpaper" style="padding:8px 12px; font-size:12px;">🖼 Загрузить свои обои</button>
+                <input type="file" id="file-wallpaper-input" accept="image/*" style="display:none" />
+              </div>
+              <div class="setting-label" style="margin-top:2px;">
+                <span>НЕПРОЗРАЧНОСТЬ ПАНЕЛЕЙ (СТЕКЛО)</span>
+                <span id="lbl-glass-opacity">100%</span>
+              </div>
+              <input type="range" id="inp-glass-opacity" min="40" max="100" step="5" />
+            </div>
           </div>
 
           <div class="setting-group">
@@ -1520,7 +2069,11 @@
           </div>
 
           <div class="setting-group">
-            <div class="setting-label">РЕЗЕРВНОЕ КОПИРОВАНИЕ И СБРОС</div>
+            <div class="setting-label">ХРАНИЛИЩЕ, БЭКАП И СБРОС</div>
+            <div class="neu-inset storage-info-bar">
+              <span>База IndexedDB: <strong id="lbl-storage-size">0 КБ</strong></span>
+              <span id="lbl-storage-counts">0 категорий • 0 блоков</span>
+            </div>
             <div class="backup-grid">
               <button class="neu-btn btn-secondary" id="btn-export">Экспорт JSON</button>
               <button class="neu-btn btn-secondary" id="btn-import">Импорт JSON</button>
@@ -1547,7 +2100,7 @@
       </div>
     </div>
   </div>
-
+  
   <!-- Модальное окно ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ КАТЕГОРИИ -->
   <div class="modal-backdrop" id="category-editor-modal">
     <div class="modal-card neu-raised" role="dialog" aria-modal="true">
@@ -1573,13 +2126,25 @@
             <div class="icon-preview-slot" id="cat-icon-preview"></div>
             <div class="icon-editor-controls">
               <div class="icon-btns-row">
-                <button type="button" class="neu-btn btn-secondary" id="btn-cat-upload-icon" style="padding:7px 11px; font-size:12px;">🖼 Загрузить фото / SVG</button>
-                <button type="button" class="neu-btn btn-secondary" id="btn-cat-reset-icon" style="padding:7px 11px; font-size:12px;">Стандартная</button>
+                <button type="button" class="neu-btn btn-secondary" id="btn-cat-svg-lib" style="padding:7px 10px; font-size:12px;">✨ Иконки</button>
+                <button type="button" class="neu-btn btn-secondary" id="btn-cat-upload-icon" style="padding:7px 10px; font-size:12px;">🖼 Фото</button>
+                <button type="button" class="neu-btn btn-secondary" id="btn-cat-reset-icon" style="padding:7px 10px; font-size:12px;">Сброс</button>
               </div>
               <input type="text" id="cat-icon-input" class="neu-inset text-input" style="padding:8px 10px; font-size:12px;" placeholder="URL картинки, <svg>...</svg> или эмодзи" />
               <input type="file" id="file-cat-icon-input" accept="image/*" style="display:none" />
             </div>
           </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="check-row">
+            <input type="checkbox" id="cat-chk-pinned" class="custom-check" />
+            <span>📌 ЗАКРЕПИТЬ В НИЖНЕМ ДОКЕ</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="cat-chk-locked" class="custom-check" />
+            <span>🔒 ЛИЧНЫЙ СЕЙФ (ТРЕБУЕТ ПАРОЛЬ / PIN)</span>
+          </label>
         </div>
 
         <div class="setting-group">
@@ -1601,7 +2166,7 @@
                 <option value="auto">Авто (под размер экрана)</option>
                 <option value="2">2 в ряд</option>
                 <option value="3">3 в ряд</option>
-                <option value="4">4 в ряд</option>
+                <option value="4">4 в ряд (как на скрине)</option>
                 <option value="5">5 в ряд</option>
                 <option value="6">6 в ряд</option>
                 <option value="7">7 в ряд</option>
@@ -1694,8 +2259,9 @@
             <div class="icon-preview-slot" id="editor-icon-preview"></div>
             <div class="icon-editor-controls">
               <div class="icon-btns-row">
-                <button type="button" class="neu-btn btn-secondary" id="btn-upload-icon" style="padding:7px 11px; font-size:12px;">🖼 Загрузить фото / SVG</button>
-                <button type="button" class="neu-btn btn-secondary" id="btn-reset-icon" style="padding:7px 11px; font-size:12px;">Стандартная</button>
+                <button type="button" class="neu-btn btn-secondary" id="btn-editor-svg-lib" style="padding:7px 10px; font-size:12px;">✨ Иконки</button>
+                <button type="button" class="neu-btn btn-secondary" id="btn-upload-icon" style="padding:7px 10px; font-size:12px;">🖼 Фото</button>
+                <button type="button" class="neu-btn btn-secondary" id="btn-reset-icon" style="padding:7px 10px; font-size:12px;">Сброс</button>
               </div>
               <input type="text" id="editor-icon-input" class="neu-inset text-input" style="padding:8px 10px; font-size:12px;" placeholder="URL картинки, <svg>...</svg> или эмодзи" />
               <input type="file" id="file-icon-input" accept="image/*" style="display:none" />
@@ -1706,29 +2272,127 @@
         <div class="setting-group">
           <div class="code-actions-row">
             <label class="setting-label" for="editor-item-code" style="margin:0;">КОД БЛОКА (HTML / CSS / JS)</label>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="neu-btn btn-secondary" id="btn-import-html" style="padding:7px 11px; font-size:12px;">📁 Импорт HTML</button>
-              <button type="button" class="neu-btn btn-secondary" id="btn-paste-clipboard" style="padding:7px 11px; font-size:12px;">📋 Вставить из буфера</button>
-              <button type="button" class="neu-btn btn-secondary" id="btn-clear-code" style="padding:7px 11px; font-size:12px;">Очистить</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="neu-btn btn-secondary" id="btn-insert-template" style="padding:7px 10px; font-size:12px;">📄 Шаблон</button>
+              <button type="button" class="neu-btn btn-secondary" id="btn-import-html" style="padding:7px 10px; font-size:12px;">📁 HTML</button>
+              <button type="button" class="neu-btn btn-secondary" id="btn-paste-clipboard" style="padding:7px 10px; font-size:12px;">📋 Вставить</button>
+              <button type="button" class="neu-btn btn-secondary" id="btn-clear-code" style="padding:7px 10px; font-size:12px;">Очистить</button>
             </div>
           </div>
           <input type="file" id="file-html-input" accept=".html,.htm,text/html" style="display:none" />
           <textarea id="editor-item-code" class="neu-inset code-textarea" spellcheck="false" placeholder="Вставьте сюда готовый HTML-файл или фрагмент кода (HTML + <style> + <script>)..."></textarea>
         </div>
 
-        <label class="check-row">
-          <input type="checkbox" id="editor-adapt-theme" class="custom-check" checked />
-          <span>ПРИМЕНЯТЬ ТЕМУ И ВСЕ НАСТРОЙКИ МЕНЮ ВНУТРИ БЛОКА</span>
-        </label>
+        <div class="setting-group">
+          <label class="check-row">
+            <input type="checkbox" id="editor-adapt-theme" class="custom-check" checked />
+            <span>ПРИМЕНЯТЬ ТЕМУ И ВСЕ НАСТРОЙКИ МЕНЮ ВНУТРИ БЛОКА</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="editor-fullscreen" class="custom-check" />
+            <span>ПОЛНОЭКРАННЫЙ РЕЖИМ (СКРЫТЬ ВЕРХНЮЮ ПАНЕЛЬ)</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="editor-pinned" class="custom-check" />
+            <span>📌 ЗАКРЕПИТЬ В НИЖНЕМ ДОКЕ</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="editor-locked" class="custom-check" />
+            <span>🔒 ЛИЧНЫЙ СЕЙФ (ТРЕБУЕТ ПАРОЛЬ / PIN)</span>
+          </label>
+        </div>
 
-        <div id="editor-autosave-row" style="display:none; align-items:center; justify-content:space-between; gap:8px;">
+        <div id="editor-autosave-row" style="display:none; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <span style="font-size:12px; color:var(--text-muted);">Есть автосохранённые данные этого блока</span>
           <button type="button" class="neu-btn btn-secondary" id="btn-clear-block-data" style="padding:6px 10px; font-size:12px; color:var(--danger);">Сбросить данные</button>
         </div>
 
+        <button type="button" class="neu-btn btn-secondary" id="btn-export-single-block" style="display:none; font-size:12px;">📤 Экспорт этого блока (.json)</button>
+
         <div class="modal-footer-btns">
           <button type="button" class="btn-ok-green" id="btn-save-item">СОХРАНИТЬ И ПРИМЕНИТЬ</button>
           <button type="button" class="neu-btn btn-secondary" id="btn-cancel-editor">ОТМЕНА</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно БИБЛИОТЕКА SVG-ИКОНОК -->
+  <div class="modal-backdrop" id="icon-picker-modal">
+    <div class="modal-card neu-raised" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title">БИБЛИОТЕКА ИКОНОК</h2>
+        <button class="neu-btn close-square-btn" id="close-icon-picker" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="color-row" style="justify-content:space-between;">
+          <span class="setting-label" style="margin:0;">ЦВЕТ ИКОНКИ</span>
+          <div class="color-row">
+            <input type="color" id="svg-picker-color" class="color-swatch-input" value="#007aff" />
+            <button type="button" class="neu-btn btn-secondary" id="btn-svg-use-accent" style="padding:6px 10px; font-size:12px;">Акцент</button>
+          </div>
+        </div>
+        <div class="svg-lib-grid neu-inset" id="svg-lib-grid"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Модальное окно ГЛОБАЛЬНЫЙ ПОИСК -->
+  <div class="modal-backdrop" id="search-modal">
+    <div class="modal-card neu-raised" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title">ПОИСК ПО МЕНЮ</h2>
+        <button class="neu-btn close-square-btn" id="close-search" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="inp-global-search" class="neu-inset text-input" placeholder="Название блока, категории или текст в заметках..." autocomplete="off" />
+        <div class="search-results-list" id="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно ДИСПЕТЧЕР ЗАДАЧ (ОТКРЫТЫЕ ОКНА) -->
+  <div class="modal-backdrop" id="task-switcher-modal">
+    <div class="modal-card neu-raised" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title">ОТКРЫТЫЕ ОКНА</h2>
+        <button class="neu-btn close-square-btn" id="close-task-switcher" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="task-list" id="task-switcher-list"></div>
+        <button type="button" class="neu-btn btn-secondary" id="btn-close-all-tasks" style="color: var(--danger); display:none;">✕ Закрыть все окна</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно БЫСТРЫЕ ДЕЙСТВИЯ (ACTION SHEET) -->
+  <div class="modal-backdrop" id="action-sheet-modal">
+    <div class="modal-card neu-raised" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title" id="action-sheet-title">ДЕЙСТВИЯ</h2>
+        <button class="neu-btn close-square-btn" id="close-action-sheet" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="action-sheet-list" id="action-sheet-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно ПЕРЕМЕСТИТЬ В КАТЕГОРИЮ -->
+  <div class="modal-backdrop" id="move-target-modal">
+    <div class="modal-card neu-raised" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title">ПЕРЕМЕСТИТЬ В...</h2>
+        <button class="neu-btn close-square-btn" id="close-move-target" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-group">
+          <label class="setting-label" for="move-target-select">ЦЕЛЕВАЯ КАТЕГОРИЯ</label>
+          <select id="move-target-select" class="neu-inset select-input"></select>
+        </div>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-ok-green" id="btn-confirm-move">ПЕРЕМЕСТИТЬ</button>
+          <button type="button" class="neu-btn btn-secondary" id="btn-cancel-move">ОТМЕНА</button>
         </div>
       </div>
     </div>
@@ -1763,14 +2427,14 @@
   <div class="modal-backdrop" id="import-modal">
     <div class="modal-card neu-raised">
       <div class="modal-header">
-        <h2 class="modal-title">ИМПОРТ КОНФИГУРАЦИИ</h2>
+        <h2 class="modal-title">ИМПОРТ КОНФИГУРАЦИИ / БЛОКА</h2>
         <button class="neu-btn close-square-btn" id="close-import" aria-label="Закрыть">✕</button>
       </div>
       <div class="modal-body">
         <button type="button" class="neu-btn btn-secondary" id="btn-choose-json-file">📁 Выбрать файл .json</button>
         <div class="setting-group">
           <label class="setting-label" for="import-json-text">ИЛИ ВСТАВЬТЕ JSON ТЕКСТ</label>
-          <textarea id="import-json-text" class="neu-inset code-textarea" style="min-height:130px;" placeholder='{"settings": ...}'></textarea>
+          <textarea id="import-json-text" class="neu-inset code-textarea" style="min-height:130px;" placeholder='{"settings": ...} или экспорт одного блока'></textarea>
         </div>
         <div class="modal-footer-btns">
           <button type="button" class="btn-ok-green" id="btn-apply-import">ЗАГРУЗИТЬ</button>
@@ -1780,12 +2444,16 @@
     </div>
   </div>
 
-  <!-- Модальное окно УСТАНОВКА ПАРОЛЯ -->
+  <!-- Модальное окно УСТАНОВКА ПАРОЛЯ / PIN -->
   <div class="modal-backdrop" id="password-modal">
     <div class="password-card neu-raised" role="dialog" aria-modal="true">
-      <h2 class="modal-title">УСТАНОВКА ПАРОЛЯ</h2>
-      <p class="password-desc">
-        ЗАДАЙТЕ НОВЫЙ ПАРОЛЬ ДЛЯ ЗАЩИТЫ МЕНЮ<br />(ПУСТОЕ ПОЛЕ — ОТМЕНА):
+      <h2 class="modal-title">ЗАЩИТА И PIN-КОД</h2>
+      <div class="style-switch-row">
+        <button type="button" class="neu-btn style-mode-btn active" id="lockmode-btn-password">🔤 Пароль</button>
+        <button type="button" class="neu-btn style-mode-btn" id="lockmode-btn-pin">🔢 PIN (4–6)</button>
+      </div>
+      <p class="password-desc" id="pwd-setup-desc">
+        ЗАДАЙТЕ ПАРОЛЬ ДЛЯ МЕНЮ И СЕЙФА<br />(ПУСТОЕ ПОЛЕ — ОТМЕНА):
       </p>
       <input type="password" id="inp-new-password" class="neu-inset text-input" placeholder="Пароль" autocomplete="new-password" />
       <input type="password" id="inp-confirm-password" class="neu-inset text-input" placeholder="Повторите пароль" autocomplete="new-password" />
@@ -1796,7 +2464,27 @@
       </div>
       <div id="password-extra-actions" style="display:none; gap:8px; justify-content:center; flex-wrap:wrap;">
         <button type="button" class="neu-btn btn-secondary" id="btn-lock-now" style="font-size:12px; padding:8px 12px;">🔒 Заблокировать</button>
-        <button type="button" class="neu-btn btn-secondary" id="btn-remove-password" style="font-size:12px; padding:8px 12px; color: var(--danger);">Удалить пароль</button>
+        <button type="button" class="neu-btn btn-secondary" id="btn-remove-password" style="font-size:12px; padding:8px 12px; color: var(--danger);">Удалить защиту</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно РАЗБЛОКИРОВКИ СЕЙФА (ОТДЕЛЬНОЙ ПАПКИ / БЛОКА) -->
+  <div class="modal-backdrop" id="vault-modal">
+    <div class="password-card neu-raised" role="dialog" aria-modal="true">
+      <h2 class="modal-title">🔒 ЛИЧНЫЙ СЕЙФ</h2>
+      <p class="password-desc" id="vault-item-desc">ДОСТУП ОГРАНИЧЕН. ВВЕДИТЕ КОД:</p>
+      <div id="vault-text-box">
+        <input type="password" id="inp-vault-password" class="neu-inset text-input" placeholder="Пароль" autocomplete="current-password" />
+      </div>
+      <div id="vault-pin-box" style="display:none; flex-direction:column; gap:12px;">
+        <div class="pin-dots" id="vault-pin-dots"></div>
+        <div class="pin-pad-grid" id="vault-pin-pad"></div>
+      </div>
+      <div class="lock-error" id="vault-error"></div>
+      <div class="modal-footer-btns">
+        <button type="button" class="btn-ok-green" id="btn-vault-unlock">ОТКРЫТЬ</button>
+        <button type="button" class="neu-btn btn-secondary" id="btn-vault-cancel">ОТМЕНА</button>
       </div>
     </div>
   </div>
@@ -1805,43 +2493,76 @@
   <div class="lock-screen" id="lock-screen">
     <div class="password-card neu-raised">
       <h2 class="modal-title">МЕНЮ ЗАЩИЩЕНО</h2>
-      <p class="password-desc">ВВЕДИТЕ ПАРОЛЬ ДЛЯ ДОСТУПА:</p>
-      <input type="password" id="inp-unlock-password" class="neu-inset text-input" placeholder="Пароль" autocomplete="current-password" />
+      <p class="password-desc" id="lock-screen-desc">ВВЕДИТЕ ПАРОЛЬ ДЛЯ ДОСТУПА:</p>
+      <div id="lock-text-box">
+        <input type="password" id="inp-unlock-password" class="neu-inset text-input" placeholder="Пароль" autocomplete="current-password" />
+      </div>
+      <div id="lock-pin-box" style="display:none; flex-direction:column; gap:12px;">
+        <div class="pin-dots" id="lock-pin-dots"></div>
+        <div class="pin-pad-grid" id="lock-pin-pad"></div>
+      </div>
       <div class="lock-error" id="lock-error"></div>
       <button type="button" class="btn-ok-green" id="btn-unlock">ВОЙТИ</button>
     </div>
   </div>
 
-  <!-- Рабочая область запущенного блока -->
+  <!-- Рабочая область запущенных блоков (Мультиоконность) -->
   <section class="block-workspace" id="block-workspace">
     <div class="workspace-topbar">
-      <button class="neu-btn workspace-btn" id="btn-back-menu">← Меню</button>
+      <button class="neu-btn workspace-btn" id="btn-back-menu" title="Свернуть в фон и вернуться в меню">← Меню</button>
       <div class="workspace-title" id="workspace-title">БЛОК</div>
-      <div style="display:flex; gap:6px; flex-shrink:0;">
+      <div style="display:flex; gap:5px; flex-shrink:0; align-items:center;">
+        <button class="neu-btn workspace-btn workspace-err-btn" id="btn-workspace-errors" title="Ошибки JS в блоке" style="display:none;">⚠ <span id="workspace-err-count">0</span></button>
+        <button class="neu-btn workspace-btn" id="btn-workspace-tasks" title="Открытые окна">⧉ <span id="workspace-tasks-count">1</span></button>
         <button class="neu-btn workspace-btn" id="btn-workspace-theme" title="Сменить тему">◐</button>
         <button class="neu-btn workspace-btn" id="btn-edit-active-block" title="Редактировать блок">✎</button>
         <button class="neu-btn workspace-btn" id="btn-reload-block" title="Перезапустить блок">↻</button>
+        <button class="neu-btn workspace-btn" id="btn-close-active-block" title="Закрыть окно полностью" style="color: var(--danger);">✕</button>
       </div>
     </div>
-    <iframe
-      id="block-frame"
-      class="workspace-frame"
-      sandbox="allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-same-origin allow-top-navigation-by-user-activation"
-    ></iframe>
+
+    <div class="workspace-frames-host" id="workspace-frames-host"></div>
+
+    <!-- Плавающая кнопка для полноэкранного режима -->
+    <div class="workspace-floating-pill neu-raised" id="workspace-floating-pill">
+      <button type="button" class="neu-btn workspace-btn" id="btn-pill-menu" title="Свернуть в меню" style="padding:6px 10px;">←</button>
+      <button type="button" class="neu-btn workspace-btn" id="btn-pill-tasks" title="Окна" style="padding:6px 9px;">⧉</button>
+      <button type="button" class="neu-btn workspace-btn" id="btn-pill-close" title="Закрыть блок" style="padding:6px 9px; color:var(--danger);">✕</button>
+    </div>
   </section>
+
+  <!-- Модальное окно КОНСОЛЬ ОШИБОК БЛОКА -->
+  <div class="modal-backdrop" id="error-console-modal">
+    <div class="modal-card neu-raised" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title">ОШИБКИ JS В БЛОКЕ</h2>
+        <button class="neu-btn close-square-btn" id="close-error-console" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="error-log-list" id="error-log-list"></div>
+        <button type="button" class="neu-btn btn-secondary" id="btn-clear-error-log">Очистить лог</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Водяной знак -->
   <div class="watermark-blik" aria-hidden="true">БЛiК</div>
 
   <!-- Уведомление -->
   <div class="toast" id="toast"></div>
-
+  
+  <script src="cordova.js" onerror="void 0"></script>
   <script>
     (() => {
       'use strict';
 
       const STORAGE_KEY = 'custom_neu_menu_v2';
+      const LEGACY_STORAGE_KEY = 'custom_neu_menu_v1';
+      const IDB_NAME = 'custom_neu_menu_db';
+      const IDB_STORE = 'kv';
+      const IDB_KEY = 'app_state';
       const BUILTIN_BLOCKS = {};
+      const MAX_OPEN_WINDOWS = 5;
 
       /* 7 тем оформления */
       const THEMES = {
@@ -1969,11 +2690,98 @@
         custom: { name: 'Свой',    hue: 280, rgb: null }
       };
 
+      /* Пресеты обоев рабочего стола */
+      const WALLPAPERS = {
+        none:    { name: 'Нет',     css: 'none', dot: 'transparent' },
+        cosmos:  { name: 'Космос',  css: 'radial-gradient(circle at 20% 20%, #3b1d6e 0%, #14182b 52%, #0a0d16 100%)', dot: 'linear-gradient(135deg,#3b1d6e,#0a0d16)' },
+        ocean:   { name: 'Глубина', css: 'linear-gradient(135deg, #0b2447 0%, #19376d 50%, #091526 100%)', dot: 'linear-gradient(135deg,#19376d,#0b2447)' },
+        aurora:  { name: 'Аврора',  css: 'radial-gradient(circle at 80% 15%, #0f766e 0%, #132a3e 48%, #0c121b 100%)', dot: 'linear-gradient(135deg,#0f766e,#0c121b)' },
+        sunset:  { name: 'Закат',   css: 'linear-gradient(145deg, #4c1d3d 0%, #7c2d12 48%, #18141f 100%)', dot: 'linear-gradient(135deg,#7c2d12,#4c1d3d)' },
+        grid:    { name: 'Сетка',   css: 'linear-gradient(rgba(0,175,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,175,255,0.08) 1px, transparent 1px)', size: '28px 28px', dot: 'linear-gradient(135deg,#0ea5e9,#111827)' }
+      };
+
+      /* Встроенная библиотека векторных SVG-иконок */
+      const SVG_LIBRARY = [
+        { id: 'grid', paths: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
+        { id: 'folder', paths: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
+        { id: 'note', paths: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
+        { id: 'check', paths: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>' },
+        { id: 'calc', paths: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/><line x1="8" y1="19" x2="12" y2="19"/><line x1="16" y1="19" x2="16.01" y2="19"/>' },
+        { id: 'clock', paths: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
+        { id: 'calendar', paths: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+        { id: 'shield', paths: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+        { id: 'lock', paths: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
+        { id: 'key', paths: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>' },
+        { id: 'wrench', paths: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' },
+        { id: 'sliders', paths: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>' },
+        { id: 'chart', paths: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>' },
+        { id: 'trend', paths: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>' },
+        { id: 'wallet', paths: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>' },
+        { id: 'card', paths: '<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>' },
+        { id: 'map', paths: '<polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>' },
+        { id: 'pin', paths: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>' },
+        { id: 'compass', paths: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>' },
+        { id: 'phone', paths: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>' },
+        { id: 'msg', paths: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+        { id: 'mail', paths: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>' },
+        { id: 'user', paths: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
+        { id: 'users', paths: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
+        { id: 'star', paths: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+        { id: 'heart', paths: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
+        { id: 'bolt', paths: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+        { id: 'flame', paths: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>' },
+        { id: 'sun', paths: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>' },
+        { id: 'moon', paths: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>' },
+        { id: 'cloud', paths: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>' },
+        { id: 'music', paths: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
+        { id: 'play', paths: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>' },
+        { id: 'camera', paths: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>' },
+        { id: 'image', paths: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>' },
+        { id: 'book', paths: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+        { id: 'bookmark', paths: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' },
+        { id: 'code', paths: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+        { id: 'terminal', paths: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>' },
+        { id: 'cpu', paths: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>' },
+        { id: 'db', paths: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>' },
+        { id: 'globe', paths: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>' },
+        { id: 'wifi', paths: '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>' },
+        { id: 'bell', paths: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>' },
+        { id: 'home', paths: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+        { id: 'briefcase', paths: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>' },
+        { id: 'car', paths: '<path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>' },
+        { id: 'med', paths: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' }
+      ];
+
+      const BLOCK_TEMPLATE = `<div class="card" style="display:flex; flex-direction:column; gap:12px;">
+  <h2 style="margin:0;">Мой блок</h2>
+  <textarea id="note" rows="5" placeholder="Текст сохраняется автоматически..."></textarea>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button onclick="setBadgeCount(1)">+ Бейдж</button>
+    <button onclick="setBadgeCount(0)">Сбросить бейдж</button>
+  </div>
+</div>
+<script>
+  var count = BlockState.get('cnt', 0);
+  function setBadgeCount(delta) {
+    count = delta === 0 ? 0 : count + delta;
+    BlockState.set('cnt', count);
+    BlockState.setBadge(count > 0 ? String(count) : '');
+    BlockState.setStatus(count > 0 ? 'Задач: ' + count : '');
+  }
+<\/script>`;
+
       const DEFAULT_SETTINGS = {
         theme: 'dark',
         neonPreset: 'none',
         neonHue: 205,
         neonStrength: 100,
+        wallpaper: 'none',
+        wallpaperImage: '',
+        glassOpacity: 100,
+        showStatusBar: true,
+        showDock: true,
+        pinnedIds: [],
+        lockMode: 'password',
         menuStyle: 'list',
         categoryStyle: 'icons',
         iconSize: 64,
@@ -2000,6 +2808,7 @@
         settings: { ...DEFAULT_SETTINGS },
         items: [],
         blockData: {},
+        sharedData: {},
         passwordHash: ''
       };
 
@@ -2012,8 +2821,16 @@
       let editingCatId = null;
       let catEditorIconValue = '';
 
+      let iconPickerTarget = null; // 'item' | 'category'
+      let actionSheetItemId = null;
+      let moveTargetItemId = null;
+
+      let openWindows = []; // [{ id, iframe, errors: [] }]
       let activeBlockId = null;
+      const unlockedVaultIds = new Set();
+
       let toastTimer = null;
+      let lastBackTap = 0;
 
       const $ = (id) => document.getElementById(id);
       const root = document.documentElement;
@@ -2037,6 +2854,15 @@
         </div>
       `;
 
+      function hexToRgbTuple(hex) {
+        const clean = (hex || '#000000').replace('#', '');
+        return [
+          parseInt(clean.substring(0, 2), 16) || 0,
+          parseInt(clean.substring(2, 4), 16) || 0,
+          parseInt(clean.substring(4, 6), 16) || 0
+        ];
+      }
+
       function hslToRgb(h, s, l) {
         const sat = s / 100;
         const lig = l / 100;
@@ -2050,11 +2876,7 @@
         else if (h < 240) { r = 0; g = x; b = c; }
         else if (h < 300) { r = x; g = 0; b = c; }
         else { r = c; g = 0; b = x; }
-        return [
-          Math.round((r + m) * 255),
-          Math.round((g + m) * 255),
-          Math.round((b + m) * 255)
-        ];
+        return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
       }
 
       function getNeonRgb(settingsObj, isDark) {
@@ -2069,6 +2891,7 @@
         return hslToRgb(((hue % 360) + 360) % 360, 100, isDark ? 55 : 46);
       }
 
+      /* Обратно-совместимый + SHA-256 хеш паролей */
       function simpleHash(str) {
         let h1 = 0xdeadbeef ^ str.length;
         let h2 = 0x41c6ce57 ^ str.length;
@@ -2082,6 +2905,83 @@
         return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
       }
 
+      function sha256(str) {
+        const utf8 = unescape(encodeURIComponent(str));
+        const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
+        const pow = Math.pow;
+        const maxWord = pow(2, 32);
+        const words = [];
+        const bitLen = utf8.length * 8;
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+
+        for (let cand = 2; primeCounter < 64; cand++) {
+          if (!isComposite[cand]) {
+            for (let i = 0; i < 313; i += cand) isComposite[i] = cand;
+            hash[primeCounter] = (pow(cand, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (pow(cand, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        let s = utf8 + '\x80';
+        while ((s.length % 64) - 56) s += '\x00';
+        for (let i = 0; i < s.length; i++) {
+          const j = s.charCodeAt(i);
+          if (j >> 8) return '';
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (bitLen / maxWord) | 0;
+        words[words.length] = bitLen;
+
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, j += 16);
+          const oldHash = hash.slice(0);
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7]
+              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((temp1 + temp2) | 0);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.pop();
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+
+        let out = '';
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            out += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return out;
+      }
+
+      function hashPassword(pwd) {
+        return 's256:' + sha256(pwd);
+      }
+
+      function verifyPassword(pwd, storedHash) {
+        if (!storedHash) return true;
+        if (storedHash.startsWith('s256:')) {
+          return hashPassword(pwd) === storedHash;
+        }
+        return simpleHash(pwd) === storedHash;
+      }
+
       function showToast(message) {
         const el = $('toast');
         el.textContent = message;
@@ -2091,12 +2991,44 @@
       }
 
       window.__onAndroidSaveDone = function(ok, message) {
-        if (ok) {
-          showToast(message || 'Файл сохранён');
-        } else {
-          showToast(message || 'Не удалось сохранить файл');
-        }
+        showToast(message || (ok ? 'Файл сохранён' : 'Не удалось сохранить файл'));
       };
+
+      /* IndexedDB хранилище */
+      function idbOpen() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) { reject(new Error('No IDB')); return; }
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbGet(key) {
+        const db = await idbOpen();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbSet(key, val) {
+        const db = await idbOpen();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(val, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
 
       function normalizeItemsIntegrity() {
         const catIds = new Set();
@@ -2109,27 +3041,48 @@
             it.parentId = null;
           }
         });
+        if (!Array.isArray(state.settings.pinnedIds)) {
+          state.settings.pinnedIds = [];
+        } else {
+          const validIds = new Set(state.items.map((it) => it.id));
+          state.settings.pinnedIds = state.settings.pinnedIds.filter((id) => validIds.has(id));
+        }
       }
 
-      function loadState() {
+      function applyParsedState(parsed) {
+        if (!parsed || typeof parsed !== 'object') return;
+        if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+        if (Array.isArray(parsed.items)) state.items = parsed.items;
+        if (parsed.blockData && typeof parsed.blockData === 'object') state.blockData = parsed.blockData;
+        if (parsed.sharedData && typeof parsed.sharedData === 'object') state.sharedData = parsed.sharedData;
+        if (typeof parsed.passwordHash === 'string') state.passwordHash = parsed.passwordHash;
+      }
+
+      async function loadState() {
+        let loaded = null;
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('custom_neu_menu_v1');
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
-            if (Array.isArray(parsed.items)) state.items = parsed.items;
-            if (parsed.blockData && typeof parsed.blockData === 'object') state.blockData = parsed.blockData;
-            if (typeof parsed.passwordHash === 'string') state.passwordHash = parsed.passwordHash;
+          loaded = await idbGet(IDB_KEY);
+        } catch (e) {}
+
+        if (!loaded) {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (raw) {
+              loaded = JSON.parse(raw);
+              if (loaded) {
+                idbSet(IDB_KEY, loaded).catch(() => {});
+              }
+            }
+          } catch (e) {
+            console.warn('Ошибка чтения памяти:', e);
           }
-        } catch (e) {
-          console.warn('Ошибка чтения localStorage:', e);
         }
 
+        if (loaded) applyParsedState(loaded);
         normalizeItemsIntegrity();
 
         Object.keys(BUILTIN_BLOCKS).forEach((key) => {
-          const exists = state.items.some((it) => it.builtinKey === key);
-          if (!exists) {
+          if (!state.items.some((it) => it.builtinKey === key)) {
             state.items.push({
               id: 'builtin_' + key,
               type: 'block',
@@ -2145,15 +3098,41 @@
         });
       }
 
-      function saveState() {
+      let idbSaveTimer = null;
+      function updateStorageStats() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          console.warn('Ошибка сохранения:', e);
-          showToast('Не удалось сохранить в память браузера');
-        }
+          const jsonStr = JSON.stringify(state);
+          const kb = Math.max(1, Math.round(new Blob([jsonStr]).size / 1024));
+          const lbl = kb >= 1024 ? (kb / 1024).toFixed(2) + ' МБ' : kb + ' КБ';
+          if ($('os-mem-lbl')) $('os-mem-lbl').textContent = lbl;
+          if ($('lbl-storage-size')) $('lbl-storage-size').textContent = lbl;
+          if ($('lbl-storage-counts')) {
+            const cats = state.items.filter((it) => it.type === 'category').length;
+            const blocks = state.items.length - cats;
+            $('lbl-storage-counts').textContent = `${cats} катег. • ${blocks} блоков`;
+          }
+        } catch (e) {}
       }
 
+      function saveState() {
+        updateStorageStats();
+        clearTimeout(idbSaveTimer);
+        idbSaveTimer = setTimeout(() => {
+          const snapshot = JSON.parse(JSON.stringify(state));
+          idbSet(IDB_KEY, snapshot).catch(() => {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+            } catch (e) {
+              showToast('Ошибка сохранения: память переполнена');
+            }
+          });
+          try {
+            const raw = JSON.stringify(snapshot);
+            if (raw.length < 3800000) localStorage.setItem(STORAGE_KEY, raw);
+          } catch (_) {}
+        }, 60);
+      }
+      
       function getActiveCategory() {
         while (navStack.length > 0) {
           const topId = navStack[navStack.length - 1];
@@ -2190,10 +3169,7 @@
       }
 
       function getContrastText(hex) {
-        const clean = hex.replace('#', '');
-        const r = parseInt(clean.substring(0, 2), 16) || 0;
-        const g = parseInt(clean.substring(2, 4), 16) || 0;
-        const b = parseInt(clean.substring(4, 6), 16) || 0;
+        const [r, g, b] = hexToRgbTuple(hex);
         const yiq = (r * 299 + g * 587 + b * 114) / 1000;
         return yiq >= 155 ? '#111827' : '#ffffff';
       }
@@ -2209,6 +3185,13 @@
               ? '1px 1px 2px rgba(0,0,0,0.85), -1px -1px 1px rgba(255,255,255,0.08)'
               : '1px 1px 1px rgba(255,255,255,0.9), -1px -1px 1px rgba(0,0,0,0.12)')
           : 'none';
+
+        const glassPct = Math.max(40, Math.min(100, s.glassOpacity ?? 100));
+        const glassAlpha = (glassPct / 100).toFixed(2);
+        const [sr, sg, sb] = hexToRgbTuple(theme.surface);
+        const [sar, sag, sab] = hexToRgbTuple(theme.surfaceAlt);
+        const surfaceVal = glassPct < 100 ? `rgba(${sr}, ${sg}, ${sb}, ${glassAlpha})` : theme.surface;
+        const surfaceAltVal = glassPct < 100 ? `rgba(${sar}, ${sag}, ${sab}, ${glassAlpha})` : theme.surfaceAlt;
 
         const neonRgb = getNeonRgb(s, theme.isDark);
         let neonShadow = '0 0 0 transparent';
@@ -2239,8 +3222,8 @@
 
         return {
           '--bg': theme.bg,
-          '--surface': theme.surface,
-          '--surface-alt': theme.surfaceAlt,
+          '--surface': surfaceVal,
+          '--surface-alt': surfaceAltVal,
           '--input-bg': theme.inputBg,
           '--text': theme.text,
           '--text-muted': theme.textMuted,
@@ -2276,6 +3259,128 @@
         slider.style.setProperty('--pct', pct + '%');
       }
 
+      function applyWallpaper() {
+        const wpKey = state.settings.wallpaper || 'none';
+        const wpImg = state.settings.wallpaperImage || '';
+        if (wpKey === 'custom' && wpImg) {
+          document.body.style.backgroundImage = `url("${wpImg}")`;
+          document.body.style.backgroundSize = 'cover';
+          return;
+        }
+        const preset = WALLPAPERS[wpKey];
+        if (preset && preset.css !== 'none') {
+          document.body.style.backgroundImage = preset.css;
+          document.body.style.backgroundSize = preset.size || 'cover';
+        } else {
+          document.body.style.backgroundImage = 'none';
+        }
+      }
+
+      function updateStatusBar() {
+        const bar = $('os-statusbar');
+        if (!bar) return;
+        bar.style.display = state.settings.showStatusBar === false ? 'none' : 'flex';
+
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mo = String(now.getMonth() + 1).padStart(2, '0');
+        $('os-clock').textContent = `${hh}:${mm}`;
+        $('os-date').textContent = `${dd}.${mo}`;
+
+        const online = navigator.onLine !== false;
+        $('os-net-dot').classList.toggle('offline', !online);
+        $('os-lock-badge').style.display = state.passwordHash ? 'inline' : 'none';
+
+        const count = openWindows.length;
+        $('os-tasks-pill').style.display = count > 0 ? 'inline-flex' : 'none';
+        $('os-tasks-count').textContent = String(count);
+        $('workspace-tasks-count').textContent = String(count);
+      }
+
+      function renderDock() {
+        const dock = $('os-dock');
+        if (!dock) return;
+        if (state.settings.showDock === false) {
+          dock.style.display = 'none';
+          return;
+        }
+
+        const pinnedItems = (state.settings.pinnedIds || [])
+          .map((id) => state.items.find((it) => it.id === id && it.visible !== false))
+          .filter(Boolean);
+
+        const runningExtra = openWindows
+          .filter((w) => !pinnedItems.some((p) => p.id === w.id))
+          .map((w) => state.items.find((it) => it.id === w.id))
+          .filter(Boolean);
+
+        if (pinnedItems.length === 0 && runningExtra.length === 0) {
+          dock.style.display = 'none';
+          return;
+        }
+
+        dock.style.display = 'flex';
+        dock.innerHTML = '';
+
+        const addDockBtn = (item, isRunning) => {
+          const isCat = item.type === 'category';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'neu-btn dock-item-btn';
+          btn.title = item.title || (isCat ? 'Категория' : 'Блок');
+          btn.appendChild(createIconElement(item.icon, true, isCat));
+
+          if (item.badge) {
+            const b = document.createElement('span');
+            b.className = 'item-badge';
+            b.textContent = item.badge;
+            btn.appendChild(b);
+          }
+
+          if (isRunning) {
+            const dot = document.createElement('span');
+            dot.className = 'dock-running-dot';
+            btn.appendChild(dot);
+          }
+
+          btn.addEventListener('click', () => {
+            if (isCat) {
+              openCategoryFromAnywhere(item.id);
+            } else {
+              launchBlock(item.id);
+            }
+          });
+          dock.appendChild(btn);
+        };
+
+        pinnedItems.forEach((it) => {
+          const running = openWindows.some((w) => w.id === it.id);
+          addDockBtn(it, running);
+        });
+
+        if (pinnedItems.length > 0 && runningExtra.length > 0) {
+          const div = document.createElement('div');
+          div.className = 'dock-divider';
+          dock.appendChild(div);
+        }
+
+        runningExtra.forEach((it) => addDockBtn(it, true));
+
+        if (openWindows.length > 0) {
+          const tasksBtn = document.createElement('button');
+          tasksBtn.type = 'button';
+          tasksBtn.className = 'neu-btn dock-item-btn';
+          tasksBtn.title = 'Открытые окна';
+          tasksBtn.style.fontSize = '15px';
+          tasksBtn.style.fontWeight = '700';
+          tasksBtn.textContent = '⧉';
+          tasksBtn.addEventListener('click', openTaskSwitcher);
+          dock.appendChild(tasksBtn);
+        }
+      }
+
       function applySettings() {
         const activeCat = getActiveCategory();
         const eff = getEffectiveSettings(activeCat);
@@ -2284,12 +3389,16 @@
 
         Object.entries(tokens).forEach(([k, v]) => root.style.setProperty(k, v));
 
+        const isGlass = (eff.glassOpacity ?? 100) < 100;
         root.style.setProperty('--menu-width', eff.menuWidth + 'px');
         root.style.setProperty('--icon-size', eff.iconSize + 'px');
         root.style.setProperty('--icon-cols', eff.iconCols);
         root.style.setProperty('--icon-gap-x', (eff.iconGapX ?? 8) + 'px');
         root.style.setProperty('--icon-gap-y', (eff.iconGapY ?? 14) + 'px');
         root.style.setProperty('--backdrop-blur', eff.backdropBlur ? '8px' : '0px');
+        root.style.setProperty('--shell-blur', (isGlass && eff.backdropBlur) ? '14px' : '0px');
+
+        applyWallpaper();
 
         const rootTitle = state.settings.menuTitle.trim() || 'МЕНЮ';
         const displayTitle = activeCat ? (activeCat.title.trim() || 'КАТЕГОРИЯ') : rootTitle;
@@ -2306,12 +3415,22 @@
           iconEl.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
         }
 
-        const frame = $('block-frame');
-        if ($('block-workspace').classList.contains('open') && frame.contentWindow) {
-          try {
-            frame.contentWindow.postMessage({ type: 'menu-theme-update', tokens, themeName: eff.theme, isDark: theme.isDark }, '*');
-          } catch (e) {}
-        }
+        updateStatusBar();
+        renderDock();
+        updateStorageStats();
+
+        openWindows.forEach((win) => {
+          if (win.iframe && win.iframe.contentWindow) {
+            try {
+              win.iframe.contentWindow.postMessage({
+                type: 'menu-theme-update',
+                tokens,
+                themeName: eff.theme,
+                isDark: theme.isDark
+              }, '*');
+            } catch (e) {}
+          }
+        });
       }
 
       function updateNeonHueUi() {
@@ -2366,6 +3485,28 @@
         });
       }
 
+      function renderWallpaperPresets() {
+        const grid = $('wallpaper-presets-grid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        Object.entries(WALLPAPERS).forEach(([key, wp]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'neu-btn wallpaper-chip' + ((state.settings.wallpaper || 'none') === key ? ' active' : '');
+          const dotStyle = key === 'none'
+            ? 'background: transparent; border: 1.5px dashed var(--text-muted);'
+            : `background: ${wp.dot};`;
+          btn.innerHTML = `<span class="wallpaper-swatch" style="${dotStyle}"></span><span>${wp.name}</span>`;
+          btn.addEventListener('click', () => {
+            state.settings.wallpaper = key;
+            renderWallpaperPresets();
+            applySettings();
+            saveState();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
       function syncSettingsControls() {
         const s = state.settings;
         const activeCat = getActiveCategory();
@@ -2391,6 +3532,11 @@
         $('inp-icon-gap-y').value = s.iconGapY ?? 14;
         $('lbl-icon-gap-y').textContent = (s.iconGapY ?? 14) + 'PX';
         $('inp-show-icons-list').checked = !!s.showIconsInList;
+
+        $('inp-show-statusbar').checked = s.showStatusBar !== false;
+        $('inp-show-dock').checked = s.showDock !== false;
+        $('inp-glass-opacity').value = s.glassOpacity ?? 100;
+        $('lbl-glass-opacity').textContent = (s.glassOpacity ?? 100) + '%';
 
         $('inp-menu-title').value = s.menuTitle;
         $('inp-accent').value = s.accent;
@@ -2426,7 +3572,9 @@
         document.querySelectorAll('#tab-general input[type="range"]').forEach(updateSliderTrack);
         updateNeonHueUi();
         renderNeonPresets();
+        renderWallpaperPresets();
         renderThemesGrid();
+        updateStorageStats();
       }
 
       function renderThemesGrid() {
@@ -2467,6 +3615,7 @@
           img.src = info.src;
           img.alt = '';
           img.loading = 'lazy';
+          img.draggable = false;
           img.onerror = () => {
             if (img.parentNode) img.parentNode.innerHTML = fallbackHtml;
           };
@@ -2486,10 +3635,166 @@
         return wrap.firstElementChild;
       }
 
+      /* Библиотека SVG-иконок */
+      function renderSvgLibrary() {
+        const grid = $('svg-lib-grid');
+        const color = $('svg-picker-color').value || state.settings.accent || '#007aff';
+        grid.innerHTML = '';
+        SVG_LIBRARY.forEach((entry) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'neu-btn svg-lib-btn';
+          btn.title = entry.id;
+          const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${entry.paths}</svg>`;
+          btn.innerHTML = svgMarkup;
+          btn.addEventListener('click', () => {
+            if (iconPickerTarget === 'category') {
+              catEditorIconValue = svgMarkup;
+              $('cat-icon-input').value = '';
+              updateCatIconPreview();
+            } else {
+              editorIconValue = svgMarkup;
+              $('editor-icon-input').value = '';
+              updateEditorIconPreview();
+            }
+            $('icon-picker-modal').classList.remove('open');
+            showToast('SVG-иконка выбрана');
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function openIconPicker(target) {
+        iconPickerTarget = target;
+        $('svg-picker-color').value = state.settings.accent || '#007aff';
+        renderSvgLibrary();
+        $('icon-picker-modal').classList.add('open');
+      }
+
+      /* Защита отдельных категорий/блоков (Личный сейф) */
+      function isItemLocked(item) {
+        return !!(item && item.locked && state.passwordHash && !unlockedVaultIds.has(item.id));
+      }
+
+      let pendingVaultCallback = null;
+      let vaultPinBuffer = '';
+
+      function renderPinDots(containerId, len, maxLen = 6) {
+        const el = $(containerId);
+        if (!el) return;
+        el.innerHTML = '';
+        const count = Math.max(4, Math.min(maxLen, len || 4));
+        for (let i = 0; i < count; i++) {
+          const d = document.createElement('span');
+          d.className = 'pin-dot' + (i < len ? ' filled' : '');
+          el.appendChild(d);
+        }
+      }
+
+      function buildPinPad(padId, onDigit, onBackspace, onOk) {
+        const pad = $(padId);
+        if (!pad) return;
+        pad.innerHTML = '';
+        const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'];
+        keys.forEach((k) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'neu-btn pin-key';
+          b.textContent = k;
+          if (k === '⌫') {
+            b.addEventListener('click', onBackspace);
+          } else if (k === '✓') {
+            b.style.color = 'var(--success)';
+            b.addEventListener('click', onOk);
+          } else {
+            b.addEventListener('click', () => onDigit(k));
+          }
+          pad.appendChild(b);
+        });
+      }
+
+      function requestVaultUnlock(item, onSuccess) {
+        if (!isItemLocked(item)) {
+          onSuccess();
+          return;
+        }
+        pendingVaultCallback = () => {
+          unlockedVaultIds.add(item.id);
+          renderMenu();
+          onSuccess();
+        };
+        $('vault-item-desc').textContent = `РАЗДЕЛ «${item.title}» В СЕЙФЕ. ВВЕДИТЕ КОД:`;
+        $('vault-error').textContent = '';
+        vaultPinBuffer = '';
+
+        const isPin = state.settings.lockMode === 'pin';
+        $('vault-text-box').style.display = isPin ? 'none' : 'block';
+        $('vault-pin-box').style.display = isPin ? 'flex' : 'none';
+        $('btn-vault-unlock').style.display = isPin ? 'none' : '';
+
+        if (isPin) {
+          renderPinDots('vault-pin-dots', 0);
+          buildPinPad(
+            'vault-pin-pad',
+            (d) => {
+              if (vaultPinBuffer.length < 8) {
+                vaultPinBuffer += d;
+                renderPinDots('vault-pin-dots', vaultPinBuffer.length);
+                $('vault-error').textContent = '';
+              }
+            },
+            () => {
+              vaultPinBuffer = vaultPinBuffer.slice(0, -1);
+              renderPinDots('vault-pin-dots', vaultPinBuffer.length);
+            },
+            tryVaultUnlock
+          );
+        } else {
+          $('inp-vault-password').value = '';
+          setTimeout(() => $('inp-vault-password').focus(), 60);
+        }
+
+        $('vault-modal').classList.add('open');
+      }
+
+      function tryVaultUnlock() {
+        const isPin = state.settings.lockMode === 'pin';
+        const val = isPin ? vaultPinBuffer : $('inp-vault-password').value;
+        if (verifyPassword(val, state.passwordHash)) {
+          $('vault-modal').classList.remove('open');
+          const cb = pendingVaultCallback;
+          pendingVaultCallback = null;
+          if (cb) cb();
+        } else {
+          $('vault-error').textContent = isPin ? 'Неверный PIN-код' : 'Неверный пароль';
+          if (isPin) {
+            vaultPinBuffer = '';
+            renderPinDots('vault-pin-dots', 0);
+          } else {
+            $('inp-vault-password').select();
+          }
+        }
+      }
+
       function enterCategory(catId) {
         const cat = state.items.find((it) => it.id === catId && it.type === 'category');
         if (!cat) return;
-        navStack.push(catId);
+        requestVaultUnlock(cat, () => {
+          navStack.push(catId);
+          applySettings();
+          renderMenu(true);
+        });
+      }
+
+      function openCategoryFromAnywhere(catId) {
+        const path = getCategoryPath(catId);
+        if (path.length === 0) return;
+        const lockedInPath = path.find((c) => isItemLocked(c));
+        if (lockedInPath) {
+          requestVaultUnlock(lockedInPath, () => openCategoryFromAnywhere(catId));
+          return;
+        }
+        navStack = path.map((c) => c.id);
         applySettings();
         renderMenu(true);
       }
@@ -2550,14 +3855,37 @@
         if (isIconsMode) {
           visibleItems.forEach((item) => {
             const isCat = item.type === 'category';
+            const isRunning = !isCat && openWindows.some((w) => w.id === item.id);
             const tile = document.createElement('button');
             tile.type = 'button';
             tile.className = 'menu-icon-tile';
+            tile.dataset.itemId = item.id;
+            tile.dataset.isCategory = isCat ? '1' : '0';
             tile.title = item.title || (isCat ? 'КАТЕГОРИЯ' : 'БЛОК');
 
             const box = document.createElement('div');
             box.className = 'tile-icon-box';
             box.appendChild(createIconElement(item.icon, false, isCat));
+
+            if (item.badge) {
+              const badge = document.createElement('span');
+              badge.className = 'item-badge';
+              badge.textContent = item.badge;
+              box.appendChild(badge);
+            }
+
+            if (isItemLocked(item)) {
+              const lockEl = document.createElement('span');
+              lockEl.className = 'item-lock-badge';
+              lockEl.textContent = '🔒';
+              box.appendChild(lockEl);
+            }
+
+            if (isRunning) {
+              const runDot = document.createElement('span');
+              runDot.className = 'tile-running-dot';
+              box.appendChild(runDot);
+            }
 
             const label = document.createElement('span');
             label.className = 'tile-label';
@@ -2565,14 +3893,21 @@
 
             tile.append(box, label);
             tile.addEventListener('click', () => (isCat ? enterCategory(item.id) : launchBlock(item.id)));
+            tile.addEventListener('contextmenu', (e) => {
+              e.preventDefault();
+              openActionSheet(item.id);
+            });
             list.appendChild(tile);
           });
         } else {
           visibleItems.forEach((item) => {
             const isCat = item.type === 'category';
+            const isRunning = !isCat && openWindows.some((w) => w.id === item.id);
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'neu-btn menu-item-btn' + (isCat ? ' is-category' : '');
+            btn.dataset.itemId = item.id;
+            btn.dataset.isCategory = isCat ? '1' : '0';
 
             const left = document.createElement('span');
             left.className = 'menu-item-left';
@@ -2584,20 +3919,54 @@
               left.appendChild(iconWrap);
             }
 
-            const txt = document.createElement('span');
-            txt.textContent = item.title || 'БЕЗ НАЗВАНИЯ';
-            left.appendChild(txt);
+            const textCol = document.createElement('span');
+            textCol.className = 'menu-item-text-col';
 
+            const txt = document.createElement('span');
+            txt.textContent = (isItemLocked(item) ? '🔒 ' : '') + (item.title || 'БЕЗ НАЗВАНИЯ');
+            textCol.appendChild(txt);
+
+            if (item.statusText) {
+              const st = document.createElement('span');
+              st.className = 'menu-item-status';
+              st.textContent = item.statusText;
+              textCol.appendChild(st);
+            }
+
+            left.appendChild(textCol);
             btn.appendChild(left);
+
+            const right = document.createElement('span');
+            right.className = 'menu-item-right';
+
+            if (item.badge) {
+              const badge = document.createElement('span');
+              badge.className = 'item-badge';
+              badge.textContent = item.badge;
+              right.appendChild(badge);
+            }
+
+            if (isRunning) {
+              const dot = document.createElement('span');
+              dot.style.cssText = 'width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);';
+              dot.title = 'Запущен в фоне';
+              right.appendChild(dot);
+            }
 
             if (isCat) {
               const arrow = document.createElement('span');
               arrow.className = 'menu-cat-arrow';
               arrow.textContent = '›';
-              btn.appendChild(arrow);
+              right.appendChild(arrow);
             }
 
+            if (right.childNodes.length > 0) btn.appendChild(right);
+
             btn.addEventListener('click', () => (isCat ? enterCategory(item.id) : launchBlock(item.id)));
+            btn.addEventListener('contextmenu', (e) => {
+              e.preventDefault();
+              openActionSheet(item.id);
+            });
             list.appendChild(btn);
           });
         }
@@ -2719,13 +4088,19 @@
           const isCat = item.type === 'category';
           const row = document.createElement('div');
           row.className = 'manage-row';
+          row.dataset.itemId = item.id;
+
+          const dragHandle = document.createElement('span');
+          dragHandle.className = 'manage-drag-handle';
+          dragHandle.title = 'Перетащить для изменения порядка';
+          dragHandle.textContent = '⋮⋮';
 
           const titleBox = document.createElement('button');
           titleBox.type = 'button';
           titleBox.className = 'neu-inset manage-title-box' + (isCat ? ' is-category' : '');
           titleBox.title = isCat
             ? 'Открыть содержимое категории'
-            : 'Нажмите, чтобы редактировать блок, иконку и код';
+            : 'Нажмите, чтобы редактировать блок';
 
           const thumb = document.createElement('span');
           thumb.className = 'manage-thumb';
@@ -2733,7 +4108,7 @@
 
           const titleSpan = document.createElement('span');
           titleSpan.className = 'manage-title-text';
-          titleSpan.textContent = item.title || 'БЕЗ НАЗВАНИЯ';
+          titleSpan.textContent = (item.locked ? '🔒 ' : '') + (item.title || 'БЕЗ НАЗВАНИЯ');
 
           titleBox.append(thumb, titleSpan);
 
@@ -2760,7 +4135,15 @@
             item.visible = chk.checked;
             saveState();
             renderMenu();
+            renderDock();
           });
+
+          const moreBtn = document.createElement('button');
+          moreBtn.type = 'button';
+          moreBtn.className = 'neu-btn mini-btn';
+          moreBtn.innerHTML = '⋮';
+          moreBtn.title = 'Действия (дублировать, в папку, в Док...)';
+          moreBtn.addEventListener('click', () => openActionSheet(item.id));
 
           const editBtn = document.createElement('button');
           editBtn.type = 'button';
@@ -2792,11 +4175,26 @@
           delBtn.title = 'Удалить';
           delBtn.addEventListener('click', () => deleteItemById(item.id));
 
-          row.append(titleBox, chk, editBtn, upBtn, downBtn, delBtn);
+          row.append(dragHandle, titleBox, chk, moreBtn, editBtn, upBtn, downBtn, delBtn);
           container.appendChild(row);
         });
       }
 
+      function applyVisibleOrder(parentId, orderedIds) {
+        const idSet = new Set(orderedIds);
+        const byId = new Map();
+        state.items.forEach((it) => {
+          if (idSet.has(it.id)) byId.set(it.id, it);
+        });
+        let cursor = 0;
+        state.items = state.items.map((it) => {
+          if ((it.parentId || null) === (parentId || null) && idSet.has(it.id)) {
+            return byId.get(orderedIds[cursor++]) || it;
+          }
+          return it;
+        });
+      }
+      
       function moveSiblingItem(itemId, delta) {
         const siblingIndices = [];
         state.items.forEach((it, idx) => {
@@ -2818,6 +4216,40 @@
         renderMenu();
       }
 
+      function togglePinItem(itemId) {
+        if (!Array.isArray(state.settings.pinnedIds)) state.settings.pinnedIds = [];
+        const idx = state.settings.pinnedIds.indexOf(itemId);
+        if (idx >= 0) {
+          state.settings.pinnedIds.splice(idx, 1);
+          showToast('Убрано из Дока');
+        } else {
+          state.settings.pinnedIds.push(itemId);
+          showToast('Закреплено в Доке');
+        }
+        saveState();
+        renderDock();
+      }
+
+      function duplicateBlock(itemId) {
+        const orig = state.items.find((it) => it.id === itemId && it.type !== 'category');
+        if (!orig) return;
+        const copyId = 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const copy = {
+          ...orig,
+          id: copyId,
+          builtinKey: undefined,
+          title: (orig.title || 'БЛОК') + ' (копия)',
+          badge: '',
+          statusText: ''
+        };
+        const origIdx = state.items.findIndex((it) => it.id === itemId);
+        state.items.splice(origIdx + 1, 0, copy);
+        saveState();
+        if ($('settings-modal').classList.contains('open')) renderManageList();
+        renderMenu();
+        showToast('Блок дублирован');
+      }
+
       function deleteItemById(itemId) {
         const item = state.items.find((it) => it.id === itemId);
         if (!item) return;
@@ -2830,20 +4262,26 @@
           if (!confirm(msg)) return;
 
           const toRemove = new Set([item.id, ...descendants]);
-          toRemove.forEach((id) => delete state.blockData[id]);
+          toRemove.forEach((id) => {
+            delete state.blockData[id];
+            closeBlockWindow(id, true);
+          });
           state.items = state.items.filter((it) => !toRemove.has(it.id));
+          state.settings.pinnedIds = (state.settings.pinnedIds || []).filter((id) => !toRemove.has(id));
 
           navStack = navStack.filter((id) => !toRemove.has(id));
           if (toRemove.has(manageParentId)) manageParentId = item.parentId || null;
         } else {
           if (!confirm(`Удалить блок «${item.title}»?`)) return;
+          closeBlockWindow(item.id, true);
           delete state.blockData[item.id];
           state.items = state.items.filter((it) => it.id !== item.id);
+          state.settings.pinnedIds = (state.settings.pinnedIds || []).filter((id) => id !== item.id);
         }
 
         saveState();
         applySettings();
-        renderManageList();
+        if ($('settings-modal').classList.contains('open')) renderManageList();
         renderMenu();
       }
 
@@ -2891,6 +4329,9 @@
         catEditorIconValue = cat && cat.icon ? cat.icon : '';
         $('cat-icon-input').value = catEditorIconValue.startsWith('data:image/') ? '' : catEditorIconValue;
         updateCatIconPreview();
+
+        $('cat-chk-pinned').checked = !!(cat && (s.pinnedIds || []).includes(cat.id));
+        $('cat-chk-locked').checked = !!(cat && cat.locked);
 
         $('cat-set-style').value = cs.style || 'inherit';
         $('cat-set-cols').value = cs.iconCols || 'inherit';
@@ -2941,6 +4382,12 @@
       function saveEditedCategory() {
         const title = $('cat-editor-title').value.trim() || 'НОВАЯ КАТЕГОРИЯ';
         const parentId = $('cat-editor-parent').value || null;
+        const isPinned = $('cat-chk-pinned').checked;
+        const isLocked = $('cat-chk-locked').checked;
+
+        if (isLocked && !state.passwordHash) {
+          showToast('Для замка задайте пароль/PIN (кнопка ключа)');
+        }
 
         const catSettings = {
           style: $('cat-set-style').value,
@@ -2954,6 +4401,7 @@
           accent: $('cat-chk-accent').checked ? $('cat-set-accent').value : ''
         };
 
+        let targetId = editingCatId;
         if (editingCatId) {
           const cat = state.items.find((it) => it.id === editingCatId && it.type === 'category');
           if (cat) {
@@ -2961,21 +4409,29 @@
             cat.title = title;
             cat.icon = catEditorIconValue;
             cat.parentId = (parentId !== cat.id && !excluded.has(parentId)) ? parentId : null;
+            cat.locked = isLocked;
             cat.catSettings = catSettings;
           }
           showToast('Категория обновлена');
         } else {
+          targetId = 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
           state.items.push({
-            id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            id: targetId,
             type: 'category',
             parentId,
             title,
             icon: catEditorIconValue,
             visible: true,
+            locked: isLocked,
             catSettings
           });
           showToast('Категория создана');
         }
+
+        if (!Array.isArray(state.settings.pinnedIds)) state.settings.pinnedIds = [];
+        const pinIdx = state.settings.pinnedIds.indexOf(targetId);
+        if (isPinned && pinIdx === -1) state.settings.pinnedIds.push(targetId);
+        if (!isPinned && pinIdx >= 0) state.settings.pinnedIds.splice(pinIdx, 1);
 
         saveState();
         applySettings();
@@ -3002,6 +4458,9 @@
         $('editor-item-title').value = item ? item.title : '';
         $('editor-item-code').value = item ? item.code : '';
         $('editor-adapt-theme').checked = item ? item.adaptTheme !== false : true;
+        $('editor-fullscreen').checked = !!(item && item.fullscreen);
+        $('editor-pinned').checked = !!(item && (state.settings.pinnedIds || []).includes(item.id));
+        $('editor-locked').checked = !!(item && item.locked);
 
         const targetParent = defaultParentId !== undefined ? defaultParentId : (item ? (item.parentId || null) : manageParentId);
         populateParentSelect($('editor-item-parent'), targetParent, null);
@@ -3015,6 +4474,7 @@
           (state.blockData[item.id].custom && Object.keys(state.blockData[item.id].custom).length > 0)
         );
         $('editor-autosave-row').style.display = hasAutosave ? 'flex' : 'none';
+        $('btn-export-single-block').style.display = item ? 'block' : 'none';
 
         $('item-editor-modal').classList.add('open');
         setTimeout(() => (item ? $('editor-item-code') : $('editor-item-title')).focus(), 60);
@@ -3030,6 +4490,9 @@
         const parentId = $('editor-item-parent').value || null;
         const code = $('editor-item-code').value;
         const adaptTheme = $('editor-adapt-theme').checked;
+        const fullscreen = $('editor-fullscreen').checked;
+        const isPinned = $('editor-pinned').checked;
+        const isLocked = $('editor-locked').checked;
 
         if (!code.trim()) {
           showToast('Вставьте код блока в текстовое поле');
@@ -3037,6 +4500,11 @@
           return;
         }
 
+        if (isLocked && !state.passwordHash) {
+          showToast('Для замка задайте пароль/PIN (кнопка ключа)');
+        }
+
+        let targetId = editingItemId;
         if (editingItemId) {
           const item = state.items.find((it) => it.id === editingItemId);
           if (item) {
@@ -3046,41 +4514,51 @@
             item.icon = editorIconValue;
             item.code = code;
             item.adaptTheme = adaptTheme;
+            item.fullscreen = fullscreen;
+            item.locked = isLocked;
           }
           showToast('Блок обновлён');
         } else {
-          const newItem = {
-            id: 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          targetId = 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          state.items.push({
+            id: targetId,
             type: 'block',
             parentId,
             title,
             icon: editorIconValue,
             code,
             visible: true,
-            adaptTheme
-          };
-          state.items.push(newItem);
+            adaptTheme,
+            fullscreen,
+            locked: isLocked
+          });
           showToast('Блок добавлен');
         }
 
+        if (!Array.isArray(state.settings.pinnedIds)) state.settings.pinnedIds = [];
+        const pinIdx = state.settings.pinnedIds.indexOf(targetId);
+        if (isPinned && pinIdx === -1) state.settings.pinnedIds.push(targetId);
+        if (!isPinned && pinIdx >= 0) state.settings.pinnedIds.splice(pinIdx, 1);
+
         saveState();
-        renderManageList();
+        if ($('settings-modal').classList.contains('open')) renderManageList();
         renderMenu();
+        renderDock();
+
+        const wasOpen = openWindows.some((w) => w.id === targetId);
         closeItemEditor();
 
-        if (activeBlockId && $('block-workspace').classList.contains('open')) {
-          launchBlock(activeBlockId);
+        if (wasOpen) {
+          reloadBlockWindow(targetId);
         }
       }
 
-      /* Сжатие загруженной иконки */
-      function processIconFile(file, onDone) {
+      /* Сжатие загруженного изображения (иконки и обои) */
+      function processImageFile(file, maxDim, useJpeg, onDone) {
         if (!file) return;
-        if (file.type === 'image/svg+xml' && file.size < 45000) {
+        if (!useJpeg && file.type === 'image/svg+xml' && file.size < 45000) {
           const reader = new FileReader();
-          reader.onload = () => {
-            onDone(reader.result || '', 'SVG-иконка загружена');
-          };
+          reader.onload = () => onDone(reader.result || '', 'SVG-иконка загружена');
           reader.readAsText(file);
           return;
         }
@@ -3089,7 +4567,6 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 192;
             const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
             const w = Math.max(1, Math.round(img.width * scale));
             const h = Math.max(1, Math.round(img.height * scale));
@@ -3098,7 +4575,8 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            onDone(canvas.toDataURL('image/png'), 'Иконка загружена');
+            const dataUrl = useJpeg ? canvas.toDataURL('image/jpeg', 0.82) : canvas.toDataURL('image/png');
+            onDone(dataUrl, useJpeg ? 'Обои установлены' : 'Иконка загружена');
           };
           img.onerror = () => showToast('Не удалось прочитать изображение');
           img.src = reader.result;
@@ -3106,7 +4584,267 @@
         reader.readAsDataURL(file);
       }
 
-      /* Построение изолированного блока с полной темой + автосохранением */
+      /* Быстрое контекстное меню (Action Sheet) */
+      function openActionSheet(itemId) {
+        const item = state.items.find((it) => it.id === itemId);
+        if (!item) return;
+        actionSheetItemId = itemId;
+        const isCat = item.type === 'category';
+        const isPinned = (state.settings.pinnedIds || []).includes(item.id);
+        const isRunning = !isCat && openWindows.some((w) => w.id === item.id);
+
+        $('action-sheet-title').textContent = item.title || (isCat ? 'КАТЕГОРИЯ' : 'БЛОК');
+        const list = $('action-sheet-list');
+        list.innerHTML = '';
+
+        const addAction = (label, handler, danger = false) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'neu-btn action-sheet-btn' + (danger ? ' danger' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            closeActionSheet();
+            handler();
+          });
+          list.appendChild(btn);
+        };
+
+        addAction(isCat ? '📂 Открыть категорию' : '▶ Запустить блок', () => {
+          isCat ? enterCategory(item.id) : launchBlock(item.id);
+        });
+
+        if (isRunning) {
+          addAction('✕ Закрыть фоновое окно', () => closeBlockWindow(item.id));
+        }
+
+        addAction('✎ Редактировать', () => {
+          isCat ? openCategoryEditor(item.id) : openItemEditor(item.id);
+        });
+
+        if (!isCat) {
+          addAction('⧉ Дублировать блок', () => duplicateBlock(item.id));
+        }
+
+        addAction('📁 Переместить в категорию...', () => openMoveTargetModal(item.id));
+
+        addAction(isPinned ? '📌 Убрать из Дока' : '📌 Закрепить в Док', () => togglePinItem(item.id));
+
+        addAction(item.locked ? '🔓 Снять защиту Сейфа' : '🔒 Поместить в Сейф (пароль)', () => {
+          if (!item.locked && !state.passwordHash) {
+            showToast('Сначала задайте пароль/PIN (кнопка ключа)');
+          }
+          item.locked = !item.locked;
+          if (!item.locked) unlockedVaultIds.delete(item.id);
+          saveState();
+          if ($('settings-modal').classList.contains('open')) renderManageList();
+          renderMenu();
+          showToast(item.locked ? 'Защищено паролем' : 'Защита снята');
+        });
+
+        addAction(item.visible !== false ? '🙈 Скрыть из меню' : '👁 Показать в меню', () => {
+          item.visible = item.visible === false;
+          saveState();
+          if ($('settings-modal').classList.contains('open')) renderManageList();
+          renderMenu();
+          renderDock();
+        });
+
+        if (!isCat) {
+          addAction('📤 Экспорт блока (.json)', () => openSingleBlockExport(item.id));
+        }
+
+        addAction('🗑 Удалить', () => deleteItemById(item.id), true);
+
+        $('action-sheet-modal').classList.add('open');
+      }
+
+      function closeActionSheet() {
+        $('action-sheet-modal').classList.remove('open');
+        actionSheetItemId = null;
+      }
+
+      function openMoveTargetModal(itemId) {
+        const item = state.items.find((it) => it.id === itemId);
+        if (!item) return;
+        moveTargetItemId = itemId;
+        populateParentSelect(
+          $('move-target-select'),
+          item.parentId || null,
+          item.type === 'category' ? item.id : null
+        );
+        $('move-target-modal').classList.add('open');
+      }
+
+      /* Глобальный поиск (Spotlight) */
+      function openSearchModal() {
+        $('inp-global-search').value = '';
+        renderSearchResults('');
+        $('search-modal').classList.add('open');
+        setTimeout(() => $('inp-global-search').focus(), 60);
+      }
+
+      function renderSearchResults(query) {
+        const container = $('search-results-list');
+        const q = (query || '').trim().toLowerCase();
+        container.innerHTML = '';
+
+        const matches = state.items.filter((it) => {
+          if (!q) return true;
+          if ((it.title || '').toLowerCase().includes(q)) return true;
+          if ((it.statusText || '').toLowerCase().includes(q)) return true;
+          if (it.type !== 'category' && state.blockData[it.id]) {
+            const dataStr = JSON.stringify(state.blockData[it.id]).toLowerCase();
+            if (dataStr.includes(q)) return true;
+          }
+          return false;
+        });
+
+        if (matches.length === 0) {
+          container.innerHTML = '<div class="manage-empty neu-inset">Ничего не найдено</div>';
+          return;
+        }
+
+        matches.slice(0, 30).forEach((item) => {
+          const isCat = item.type === 'category';
+          const pathNames = item.parentId
+            ? getCategoryPath(item.parentId).map((c) => c.title).join(' › ')
+            : 'Главное меню';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'neu-btn search-result-row';
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'list-item-icon';
+          iconWrap.appendChild(createIconElement(item.icon, true, isCat));
+
+          const meta = document.createElement('span');
+          meta.className = 'search-result-meta';
+
+          const title = document.createElement('span');
+          title.className = 'search-result-title';
+          title.textContent = (isItemLocked(item) ? '🔒 ' : '') + (item.title || 'БЕЗ НАЗВАНИЯ');
+
+          const pathEl = document.createElement('span');
+          pathEl.className = 'search-result-path';
+          pathEl.textContent = (isCat ? '📁 Категория • ' : '🧩 Блок • ') + (pathNames || 'Главное меню');
+
+          meta.append(title, pathEl);
+          btn.append(iconWrap, meta);
+
+          btn.addEventListener('click', () => {
+            $('search-modal').classList.remove('open');
+            if (isCat) {
+              openCategoryFromAnywhere(item.id);
+            } else {
+              if (item.parentId) {
+                const path = getCategoryPath(item.parentId);
+                const lockedParent = path.find((c) => isItemLocked(c));
+                if (lockedParent) {
+                  requestVaultUnlock(lockedParent, () => launchBlock(item.id));
+                  return;
+                }
+              }
+              launchBlock(item.id);
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      /* Экспорт конфигурации и отдельных блоков */
+      function getSanitizedExportFilename() {
+        let name = ($('export-filename').value || '').trim().replace(/[\\/:*?"<>|]/g, '_');
+        if (!name) name = `menu-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        if (!/\.json$/i.test(name)) name += '.json';
+        return name;
+      }
+
+      function openExportModal() {
+        flushAllOpenBlocks();
+        const json = JSON.stringify(state, null, 2);
+        $('export-modal-title').textContent = 'ЭКСПОРТ КОНФИГУРАЦИИ';
+        $('export-filename').value = `menu-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        $('export-json-text').value = json;
+        const hasAndroidBridge = !!(window.AndroidExporter && typeof window.AndroidExporter.saveWithPicker === 'function');
+        $('btn-save-as-json').style.display = hasAndroidBridge ? 'block' : 'none';
+        $('export-modal').classList.add('open');
+      }
+
+      function openSingleBlockExport(itemId) {
+        const item = state.items.find((it) => it.id === itemId && it.type !== 'category');
+        if (!item) return;
+        flushBlockWindow(item.id);
+        const payload = {
+          menuBlockExport: true,
+          version: 1,
+          item: { ...item },
+          blockData: state.blockData[item.id] || null
+        };
+        const safeTitle = (item.title || 'block').toLowerCase().replace(/[^a-zа-я0-9_-]+/gi, '_');
+        $('export-modal-title').textContent = 'ЭКСПОРТ БЛОКА';
+        $('export-filename').value = `block-${safeTitle}.json`;
+        $('export-json-text').value = JSON.stringify(payload, null, 2);
+        const hasAndroidBridge = !!(window.AndroidExporter && typeof window.AndroidExporter.saveWithPicker === 'function');
+        $('btn-save-as-json').style.display = hasAndroidBridge ? 'block' : 'none';
+        $('export-modal').classList.add('open');
+      }
+
+      function downloadExportJson() {
+        const filename = getSanitizedExportFilename();
+        const json = $('export-json-text').value || JSON.stringify(state, null, 2);
+
+        if (window.AndroidExporter && typeof window.AndroidExporter.saveToDownloads === 'function') {
+          try {
+            const res = window.AndroidExporter.saveToDownloads(filename, json);
+            if (typeof res === 'string' && res.startsWith('OK:')) {
+              showToast('Сохранено в Загрузки: ' + (res.slice(3) || filename));
+            } else if (res === 'PICKER') {
+              showToast('Выберите папку для сохранения');
+            } else {
+              showToast('Файл сохранён');
+            }
+          } catch (err) {
+            showToast('Ошибка сохранения: ' + (err && err.message ? err.message : err));
+          }
+          return;
+        }
+
+        try {
+          const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('Скачивание: ' + filename);
+        } catch (err) {
+          showToast('Не удалось скачать файл');
+        }
+      }
+
+      function copyExportJson() {
+        const area = $('export-json-text');
+        const json = area.value || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(json).then(() => {
+            showToast('JSON скопирован в буфер обмена');
+          }).catch(() => {
+            area.focus();
+            area.select();
+            try { document.execCommand('copy'); showToast('JSON скопирован'); } catch (e) { showToast('Скопируйте вручную'); }
+          });
+          return;
+        }
+        area.focus();
+        area.select();
+        try { document.execCommand('copy'); showToast('JSON скопирован'); } catch (e) { showToast('Скопируйте вручную'); }
+      }
+      
+      /* Построение изолированного блока (тема + автосохранение + SharedState + ошибки) */
       function buildBlockSrcdoc(item) {
         const parentCat = item.parentId
           ? state.items.find((it) => it.id === item.parentId && it.type === 'category')
@@ -3116,11 +4854,12 @@
         const code = item.code || '';
         const adapt = item.adaptTheme !== false;
         const savedData = state.blockData[item.id] || { fields: {}, custom: {} };
+        const sharedSnapshot = state.sharedData || {};
 
         const tokensCss = Object.entries(tokens).map(([k, v]) => `${k}: ${v};`).join('\n      ');
-
         const safeTokensJson = JSON.stringify(tokens).replace(/</g, '\\u003c');
         const safeSavedJson = JSON.stringify(savedData).replace(/</g, '\\u003c');
+        const safeSharedJson = JSON.stringify(sharedSnapshot).replace(/</g, '\\u003c');
         const safeBlockId = JSON.stringify(item.id).replace(/</g, '\\u003c');
 
         const bridgeStyle = `
@@ -3200,11 +4939,30 @@
   (function() {
     var BLOCK_ID = ${safeBlockId};
     var saved = ${safeSavedJson};
+    var shared = ${safeSharedJson};
     if (!saved || typeof saved !== 'object') saved = {};
     if (!saved.fields || typeof saved.fields !== 'object') saved.fields = {};
     if (!saved.custom || typeof saved.custom !== 'object') saved.custom = {};
+    if (!shared || typeof shared !== 'object') shared = {};
 
     window.MENU_THEME = ${safeTokensJson};
+
+    function sendToParent(payload) {
+      try { window.parent.postMessage(payload, '*'); } catch (e) {}
+    }
+
+    window.onerror = function(msg, src, line, col) {
+      sendToParent({
+        type: 'block-error',
+        blockId: BLOCK_ID,
+        message: String(msg) + (line ? ' (строка ' + line + (col ? ':' + col : '') + ')' : '')
+      });
+    };
+
+    window.addEventListener('unhandledrejection', function(ev) {
+      var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Promise rejected';
+      sendToParent({ type: 'block-error', blockId: BLOCK_ID, message: reason });
+    });
 
     window.BlockState = {
       get: function(key, defVal) {
@@ -3218,7 +4976,28 @@
         delete saved.custom[key];
         scheduleSave();
       },
-      all: function() { return saved.custom; }
+      all: function() { return saved.custom; },
+      setBadge: function(text) {
+        sendToParent({ type: 'block-badge', blockId: BLOCK_ID, badge: text == null ? '' : String(text) });
+      },
+      setStatus: function(text) {
+        sendToParent({ type: 'block-status', blockId: BLOCK_ID, statusText: text == null ? '' : String(text) });
+      }
+    };
+
+    window.SharedState = {
+      get: function(key, defVal) {
+        return Object.prototype.hasOwnProperty.call(shared, key) ? shared[key] : defVal;
+      },
+      set: function(key, val) {
+        shared[key] = val;
+        sendToParent({ type: 'shared-state-set', key: key, val: val });
+      },
+      remove: function(key) {
+        delete shared[key];
+        sendToParent({ type: 'shared-state-remove', key: key });
+      },
+      all: function() { return shared; }
     };
 
     function getFieldKey(el, counters) {
@@ -3298,9 +5077,7 @@
     function pushSave() {
       collectFields();
       saved.updatedAt = Date.now();
-      try {
-        window.parent.postMessage({ type: 'block-autosave', blockId: BLOCK_ID, data: saved }, '*');
-      } catch (e) {}
+      sendToParent({ type: 'block-autosave', blockId: BLOCK_ID, data: saved });
     }
 
     function scheduleSave() {
@@ -3346,6 +5123,11 @@
         if (typeof window.onMenuThemeChange === 'function') {
           window.onMenuThemeChange(e.data.tokens, e.data);
         }
+      } else if (e.data.type === 'shared-state-sync' && e.data.shared) {
+        shared = e.data.shared;
+        if (typeof window.onSharedStateChange === 'function') {
+          window.onSharedStateChange(shared);
+        }
       } else if (e.data.type === 'flush-autosave') {
         window.__neuFlushAutosave();
       }
@@ -3375,34 +5157,233 @@ ${code}
 </html>`;
       }
 
+      /* Мультиоконный менеджер блоков */
+      function updateActiveWindowErrorUi() {
+        const win = openWindows.find((w) => w.id === activeBlockId);
+        const count = win ? win.errors.length : 0;
+        $('btn-workspace-errors').style.display = count > 0 ? 'inline-flex' : 'none';
+        $('workspace-err-count').textContent = String(count);
+      }
+
+      function activateWindowUi(item) {
+        activeBlockId = item.id;
+        $('workspace-title').textContent = item.title || 'БЛОК';
+        $('block-workspace').classList.toggle('fullscreen', !!item.fullscreen);
+        openWindows.forEach((w) => {
+          w.iframe.classList.toggle('active', w.id === item.id);
+        });
+        $('block-workspace').classList.add('open');
+        updateActiveWindowErrorUi();
+        updateStatusBar();
+        renderDock();
+        renderMenu();
+      }
+
       function launchBlock(itemId) {
         const item = state.items.find((it) => it.id === itemId && it.type !== 'category');
         if (!item) return;
 
-        activeBlockId = item.id;
-        $('workspace-title').textContent = item.title || 'БЛОК';
-        $('block-frame').srcdoc = buildBlockSrcdoc(item);
-        $('block-workspace').classList.add('open');
+        requestVaultUnlock(item, () => {
+          const existing = openWindows.find((w) => w.id === item.id);
+          if (existing) {
+            activateWindowUi(item);
+            return;
+          }
+
+          if (openWindows.length >= MAX_OPEN_WINDOWS) {
+            closeBlockWindow(openWindows[0].id, true);
+          }
+
+          const iframe = document.createElement('iframe');
+          iframe.className = 'workspace-frame';
+          iframe.setAttribute(
+            'sandbox',
+            'allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-same-origin allow-top-navigation-by-user-activation'
+          );
+          iframe.srcdoc = buildBlockSrcdoc(item);
+          $('workspace-frames-host').appendChild(iframe);
+
+          openWindows.push({ id: item.id, iframe, errors: [] });
+          activateWindowUi(item);
+        });
       }
 
-      function flushActiveBlock() {
-        const frame = $('block-frame');
-        if (frame && frame.contentWindow) {
-          try {
-            if (typeof frame.contentWindow.__neuFlushAutosave === 'function') {
-              frame.contentWindow.__neuFlushAutosave();
-            } else {
-              frame.contentWindow.postMessage({ type: 'flush-autosave' }, '*');
-            }
-          } catch (e) {}
+      function flushBlockWindow(blockId) {
+        const win = openWindows.find((w) => w.id === blockId);
+        if (!win || !win.iframe || !win.iframe.contentWindow) return;
+        try {
+          if (typeof win.iframe.contentWindow.__neuFlushAutosave === 'function') {
+            win.iframe.contentWindow.__neuFlushAutosave();
+          } else {
+            win.iframe.contentWindow.postMessage({ type: 'flush-autosave' }, '*');
+          }
+        } catch (e) {}
+      }
+
+      function flushAllOpenBlocks() {
+        openWindows.forEach((w) => flushBlockWindow(w.id));
+      }
+
+      function reloadBlockWindow(blockId) {
+        const win = openWindows.find((w) => w.id === blockId);
+        const item = state.items.find((it) => it.id === blockId);
+        if (!win || !item) return;
+        flushBlockWindow(blockId);
+        win.errors = [];
+        win.iframe.srcdoc = buildBlockSrcdoc(item);
+        if (activeBlockId === blockId) {
+          $('workspace-title').textContent = item.title || 'БЛОК';
+          $('block-workspace').classList.toggle('fullscreen', !!item.fullscreen);
+          updateActiveWindowErrorUi();
         }
       }
 
-      function closeBlockWorkspace() {
-        flushActiveBlock();
+      function minimizeWorkspace() {
+        if (activeBlockId) flushBlockWindow(activeBlockId);
         $('block-workspace').classList.remove('open');
-        $('block-frame').srcdoc = '';
         activeBlockId = null;
+        updateStatusBar();
+        renderDock();
+        renderMenu();
+      }
+
+      function closeBlockWindow(blockId, silent = false) {
+        const idx = openWindows.findIndex((w) => w.id === blockId);
+        if (idx === -1) return;
+        flushBlockWindow(blockId);
+        const [win] = openWindows.splice(idx, 1);
+        if (win.iframe && win.iframe.parentNode) {
+          win.iframe.srcdoc = '';
+          win.iframe.remove();
+        }
+
+        if (activeBlockId === blockId) {
+          if (openWindows.length > 0 && !silent) {
+            const nextItem = state.items.find((it) => it.id === openWindows[openWindows.length - 1].id);
+            if (nextItem) {
+              activateWindowUi(nextItem);
+              return;
+            }
+          }
+          $('block-workspace').classList.remove('open');
+          activeBlockId = null;
+        }
+        updateStatusBar();
+        renderDock();
+        renderMenu();
+      }
+
+      function closeAllBlockWindows() {
+        [...openWindows].forEach((w) => closeBlockWindow(w.id, true));
+        $('block-workspace').classList.remove('open');
+        activeBlockId = null;
+        updateStatusBar();
+        renderDock();
+        renderMenu();
+      }
+
+      function openTaskSwitcher() {
+        const list = $('task-switcher-list');
+        list.innerHTML = '';
+
+        if (openWindows.length === 0) {
+          list.innerHTML = '<div class="manage-empty neu-inset">Нет открытых окон</div>';
+          $('btn-close-all-tasks').style.display = 'none';
+        } else {
+          $('btn-close-all-tasks').style.display = 'block';
+          openWindows.forEach((win) => {
+            const item = state.items.find((it) => it.id === win.id);
+            if (!item) return;
+
+            const card = document.createElement('div');
+            card.className = 'neu-inset task-card';
+            if (win.id === activeBlockId && $('block-workspace').classList.contains('open')) {
+              card.style.borderColor = 'var(--accent)';
+            }
+
+            const main = document.createElement('div');
+            main.className = 'task-card-main';
+            const iconWrap = document.createElement('span');
+            iconWrap.className = 'list-item-icon';
+            iconWrap.appendChild(createIconElement(item.icon, true, false));
+            const title = document.createElement('span');
+            title.style.cssText = 'font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+            title.textContent = item.title || 'БЛОК';
+            main.append(iconWrap, title);
+            main.addEventListener('click', () => {
+              $('task-switcher-modal').classList.remove('open');
+              launchBlock(item.id);
+            });
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'neu-btn mini-btn danger';
+            closeBtn.textContent = '✕';
+            closeBtn.title = 'Закрыть окно';
+            closeBtn.addEventListener('click', () => {
+              closeBlockWindow(item.id);
+              openTaskSwitcher();
+            });
+
+            card.append(main, closeBtn);
+            list.appendChild(card);
+          });
+        }
+        $('task-switcher-modal').classList.add('open');
+      }
+
+      function openErrorConsole() {
+        const win = openWindows.find((w) => w.id === activeBlockId);
+        const list = $('error-log-list');
+        list.innerHTML = '';
+        if (!win || win.errors.length === 0) {
+          list.innerHTML = '<div class="manage-empty neu-inset">Ошибок нет</div>';
+        } else {
+          win.errors.forEach((errText) => {
+            const row = document.createElement('div');
+            row.className = 'neu-inset error-log-item';
+            row.textContent = errText;
+            list.appendChild(row);
+          });
+        }
+        $('error-console-modal').classList.add('open');
+      }
+
+      function initFloatingPillDrag() {
+        const pill = $('workspace-floating-pill');
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false, moved = false;
+
+        pill.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button')) return;
+          dragging = true;
+          moved = false;
+          const r = pill.getBoundingClientRect();
+          startX = e.clientX;
+          startY = e.clientY;
+          origLeft = r.left;
+          origTop = r.top;
+          pill.style.right = 'auto';
+          pill.style.bottom = 'auto';
+          pill.style.left = origLeft + 'px';
+          pill.style.top = origTop + 'px';
+          if (pill.setPointerCapture) { try { pill.setPointerCapture(e.pointerId); } catch (_) {} }
+        });
+
+        pill.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          if (!moved) return;
+          const maxLeft = window.innerWidth - pill.offsetWidth - 8;
+          const maxTop = window.innerHeight - pill.offsetHeight - 8;
+          pill.style.left = Math.max(8, Math.min(maxLeft, origLeft + dx)) + 'px';
+          pill.style.top = Math.max(8, Math.min(maxTop, origTop + dy)) + 'px';
+        });
+
+        const endDrag = () => { dragging = false; };
+        pill.addEventListener('pointerup', endDrag);
+        pill.addEventListener('pointercancel', endDrag);
       }
 
       function cycleTheme(showNotice = true) {
@@ -3423,97 +5404,351 @@ ${code}
         state.settings.theme = nextKey;
         applySettings();
         saveState();
-        if ($('settings-modal').classList.contains('open')) {
-          renderThemesGrid();
-        }
+        if ($('settings-modal').classList.contains('open')) renderThemesGrid();
         if (showNotice) showToast('Тема: ' + THEMES[nextKey].name);
       }
 
-      function getSanitizedExportFilename() {
-        let name = ($('export-filename').value || '').trim().replace(/[\\/:*?"<>|]/g, '_');
-        if (!name) name = `menu-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        if (!/\.json$/i.test(name)) name += '.json';
-        return name;
-      }
+      /* Умное перетаскивание (сортировка + перенос в папку + быстрые действия по удержанию) */
+      function enablePointerSort(container, options) {
+        const {
+          itemSelector,
+          handleSelector = null,
+          delay = 260,
+          holdActionDelay = 0,
+          allowFolderDrop = false,
+          onReorder,
+          onDropIntoFolder,
+          onDropToBack,
+          onHoldAction
+        } = options;
 
-      function openExportModal() {
-        flushActiveBlock();
-        const json = JSON.stringify(state, null, 2);
-        $('export-filename').value = `menu-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        $('export-json-text').value = json;
+        let suppressClickUntil = 0;
+        let activeCleanup = null;
 
-        const hasAndroidBridge = !!(window.AndroidExporter && typeof window.AndroidExporter.saveWithPicker === 'function');
-        $('btn-save-as-json').style.display = hasAndroidBridge ? 'block' : 'none';
-
-        $('export-modal').classList.add('open');
-      }
-
-      function downloadExportJson() {
-        const filename = getSanitizedExportFilename();
-        const json = $('export-json-text').value || JSON.stringify(state, null, 2);
-
-        if (window.AndroidExporter && typeof window.AndroidExporter.saveToDownloads === 'function') {
-          try {
-            const res = window.AndroidExporter.saveToDownloads(filename, json);
-            if (typeof res === 'string' && res.startsWith('OK:')) {
-              showToast('Сохранено в Загрузки: ' + (res.slice(3) || filename));
-            } else if (res === 'PICKER') {
-              showToast('Выберите папку для сохранения');
-            } else {
-              showToast('Файл сохранён');
-            }
-          } catch (err) {
-            showToast('Ошибка сохранения: ' + (err && err.message ? err.message : err));
+        container.addEventListener('click', (e) => {
+          if (Date.now() < suppressClickUntil) {
+            e.preventDefault();
+            e.stopPropagation();
           }
-          return;
-        }
+        }, true);
 
-        try {
-          const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-          showToast('Скачивание: ' + filename);
-        } catch (err) {
-          showToast('Не удалось скачать файл');
-        }
-      }
+        container.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (activeCleanup) return;
 
-      function copyExportJson() {
-        const area = $('export-json-text');
-        const json = area.value || '';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(json).then(() => {
-            showToast('JSON скопирован в буфер обмена');
-          }).catch(() => {
-            area.focus();
-            area.select();
-            try {
-              document.execCommand('copy');
-              showToast('JSON скопирован');
-            } catch (e) {
-              showToast('Выделите текст и скопируйте вручную');
+          const item = e.target.closest(itemSelector);
+          if (!item || item.parentElement !== container) return;
+          if (handleSelector && !e.target.closest(handleSelector)) return;
+
+          const siblings = [...container.children].filter((el) => el.matches(itemSelector));
+          if (siblings.length < 2 && !holdActionDelay) return;
+
+          const pointerId = e.pointerId;
+          const startX = e.clientX;
+          const startY = e.clientY;
+          let curX = startX;
+          let curY = startY;
+          const initialOrder = siblings.map((el) => el.dataset.itemId);
+
+          let holdTimer = null;
+          let actionTimer = null;
+          let folderHoverTimer = null;
+          let hoveredFolderId = null;
+          let activeFolderTarget = null;
+          let activeBackTarget = false;
+          let hasMovedAfterDrag = false;
+          let isDragging = false;
+          let clone = null;
+          let offsetX = 0;
+          let offsetY = 0;
+          let lastSwapTime = 0;
+
+          const clearFolderHover = () => {
+            if (folderHoverTimer) { clearTimeout(folderHoverTimer); folderHoverTimer = null; }
+            if (activeFolderTarget) { activeFolderTarget.classList.remove('dnd-folder-target'); activeFolderTarget = null; }
+            hoveredFolderId = null;
+          };
+
+          const cleanup = () => {
+            if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+            if (actionTimer) { clearTimeout(actionTimer); actionTimer = null; }
+            clearFolderHover();
+            if ($('btn-cat-back')) $('btn-cat-back').classList.remove('dnd-back-target');
+
+            window.removeEventListener('pointermove', onPointerMove);
+            window.removeEventListener('pointerup', onPointerEnd);
+            window.removeEventListener('pointercancel', onPointerEnd);
+            window.removeEventListener('touchmove', onTouchMove);
+
+            if (clone && clone.parentNode) clone.remove();
+            clone = null;
+            item.classList.remove('dnd-placeholder');
+            container.classList.remove('dnd-active-container');
+            activeCleanup = null;
+          };
+
+          activeCleanup = cleanup;
+
+          const startDrag = () => {
+            holdTimer = null;
+            if (isDragging) return;
+            isDragging = true;
+
+            if (navigator.vibrate) { try { navigator.vibrate(18); } catch (_) {} }
+
+            const rect = item.getBoundingClientRect();
+            offsetX = curX - rect.left;
+            offsetY = curY - rect.top;
+
+            clone = item.cloneNode(true);
+            clone.classList.add('dnd-clone');
+            clone.style.width = rect.width + 'px';
+            clone.style.height = rect.height + 'px';
+            clone.style.left = rect.left + 'px';
+            clone.style.top = rect.top + 'px';
+            document.body.appendChild(clone);
+
+            item.classList.add('dnd-placeholder');
+            container.classList.add('dnd-active-container');
+          };
+
+          const onTouchMove = (ev) => {
+            if (isDragging && ev.cancelable) ev.preventDefault();
+          };
+
+          const onPointerMove = (ev) => {
+            if (ev.pointerId !== pointerId) return;
+            curX = ev.clientX;
+            curY = ev.clientY;
+
+            if (!isDragging) {
+              if (Math.hypot(curX - startX, curY - startY) > 8) cleanup();
+              return;
             }
-          });
-          return;
-        }
-        area.focus();
-        area.select();
-        try {
-          document.execCommand('copy');
-          showToast('JSON скопирован');
-        } catch (e) {
-          showToast('Выделите текст и скопируйте вручную');
-        }
-      }
 
+            if (Math.hypot(curX - startX, curY - startY) > 8) {
+              hasMovedAfterDrag = true;
+              if (actionTimer) { clearTimeout(actionTimer); actionTimer = null; }
+            }
+
+            if (ev.cancelable) ev.preventDefault();
+            if (clone) {
+              clone.style.left = (curX - offsetX) + 'px';
+              clone.style.top = (curY - offsetY) + 'px';
+            }
+
+            /* Проверка наведения на кнопку "Назад" для переноса на уровень выше */
+            const backBtn = $('btn-cat-back');
+            if (allowFolderDrop && backBtn && backBtn.style.display !== 'none') {
+              const br = backBtn.getBoundingClientRect();
+              const overBack = curX >= br.left - 8 && curX <= br.right + 8 && curY >= br.top - 8 && curY <= br.bottom + 8;
+              backBtn.classList.toggle('dnd-back-target', overBack);
+              activeBackTarget = overBack;
+              if (overBack) { clearFolderHover(); return; }
+            }
+
+            const currentSibs = [...container.children].filter((el) => el.matches(itemSelector) && el !== item);
+            let insideAny = false;
+
+            for (let i = 0; i < currentSibs.length; i++) {
+              const sib = currentSibs[i];
+              const r = sib.getBoundingClientRect();
+              if (curX >= r.left && curX <= r.right && curY >= r.top && curY <= r.bottom) {
+                insideAny = true;
+                const isFolder = allowFolderDrop && sib.dataset.isCategory === '1';
+                const cx = r.left + r.width / 2;
+                const cy = r.top + r.height / 2;
+                const inCenter = isFolder && Math.abs(curX - cx) < r.width * 0.28 && Math.abs(curY - cy) < r.height * 0.3;
+
+                if (inCenter) {
+                  const fId = sib.dataset.itemId;
+                  if (hoveredFolderId !== fId) {
+                    clearFolderHover();
+                    hoveredFolderId = fId;
+                    folderHoverTimer = setTimeout(() => {
+                      if (hoveredFolderId === fId) {
+                        activeFolderTarget = sib;
+                        sib.classList.add('dnd-folder-target');
+                        if (navigator.vibrate) { try { navigator.vibrate(15); } catch (_) {} }
+                      }
+                    }, 340);
+                  }
+                  break;
+                } else {
+                  clearFolderHover();
+                }
+
+                const now = Date.now();
+                if (now - lastSwapTime < 75) break;
+                const isBefore = !!(item.compareDocumentPosition(sib) & Node.DOCUMENT_POSITION_FOLLOWING);
+                if (isBefore) container.insertBefore(item, sib.nextSibling);
+                else container.insertBefore(item, sib);
+                lastSwapTime = now;
+                break;
+              }
+            }
+
+            if (!insideAny) clearFolderHover();
+          };
+
+          const onPointerEnd = (ev) => {
+            if (ev.pointerId !== pointerId) return;
+            const wasDragging = isDragging;
+            const dropFolderId = activeFolderTarget ? activeFolderTarget.dataset.itemId : null;
+            const dropToBack = activeBackTarget;
+            cleanup();
+
+            if (wasDragging) {
+              suppressClickUntil = Date.now() + 350;
+              if (dropToBack && typeof onDropToBack === 'function') {
+                onDropToBack(item.dataset.itemId);
+                return;
+              }
+              if (dropFolderId && typeof onDropIntoFolder === 'function') {
+                onDropIntoFolder(item.dataset.itemId, dropFolderId);
+                return;
+              }
+              const newOrder = [...container.children]
+                .filter((el) => el.matches(itemSelector))
+                .map((el) => el.dataset.itemId);
+              const changed = newOrder.length === initialOrder.length &&
+                newOrder.some((id, idx) => id !== initialOrder[idx]);
+              if (changed && typeof onReorder === 'function') {
+                onReorder(newOrder);
+              }
+            }
+          };
+
+          window.addEventListener('pointermove', onPointerMove, { passive: false });
+          window.addEventListener('pointerup', onPointerEnd);
+          window.addEventListener('pointercancel', onPointerEnd);
+          window.addEventListener('touchmove', onTouchMove, { passive: false });
+
+          if (delay > 0) {
+            holdTimer = setTimeout(startDrag, delay);
+            if (holdActionDelay > 0 && typeof onHoldAction === 'function') {
+              actionTimer = setTimeout(() => {
+                if (!hasMovedAfterDrag) {
+                  const targetId = item.dataset.itemId;
+                  cleanup();
+                  suppressClickUntil = Date.now() + 400;
+                  if (navigator.vibrate) { try { navigator.vibrate(25); } catch (_) {} }
+                  onHoldAction(targetId);
+                }
+              }, holdActionDelay);
+            }
+          } else {
+            if (e.cancelable) e.preventDefault();
+            startDrag();
+          }
+        });
+      }
+      
       function bindEvents() {
         $('btn-cat-back').addEventListener('click', exitCategory);
+        $('os-tasks-pill').addEventListener('click', openTaskSwitcher);
+
+        /* Перетаскивание иконок и пунктов на главном экране и в категориях */
+        enablePointerSort($('menu-list'), {
+          itemSelector: '.menu-icon-tile, .menu-item-btn',
+          delay: 260,
+          holdActionDelay: 720,
+          allowFolderDrop: true,
+          onReorder: (orderedIds) => {
+            const activeCat = getActiveCategory();
+            const currentParentId = activeCat ? activeCat.id : null;
+            applyVisibleOrder(currentParentId, orderedIds);
+            saveState();
+            if ($('settings-modal').classList.contains('open')) renderManageList();
+          },
+          onDropIntoFolder: (draggedId, folderId) => {
+            const dragged = state.items.find((it) => it.id === draggedId);
+            const folder = state.items.find((it) => it.id === folderId && it.type === 'category');
+            if (!dragged || !folder || dragged.id === folder.id) return;
+            if (dragged.type === 'category' && getDescendantIds(dragged.id).has(folder.id)) return;
+            dragged.parentId = folder.id;
+            saveState();
+            renderMenu();
+            if ($('settings-modal').classList.contains('open')) renderManageList();
+            showToast(`Перемещено в «${folder.title}»`);
+          },
+          onDropToBack: (draggedId) => {
+            const activeCat = getActiveCategory();
+            const dragged = state.items.find((it) => it.id === draggedId);
+            if (!activeCat || !dragged) return;
+            const upperParentId = activeCat.parentId || null;
+            dragged.parentId = upperParentId;
+            saveState();
+            renderMenu();
+            if ($('settings-modal').classList.contains('open')) renderManageList();
+            showToast(upperParentId ? 'Перемещено на уровень выше' : 'Перемещено в главное меню');
+          },
+          onHoldAction: (itemId) => openActionSheet(itemId)
+        });
+
+        /* Перетаскивание строк в настройках (за ручку ⋮⋮) */
+        enablePointerSort($('menu-manage-list'), {
+          itemSelector: '.manage-row',
+          handleSelector: '.manage-drag-handle',
+          delay: 0,
+          onReorder: (orderedIds) => {
+            applyVisibleOrder(manageParentId, orderedIds);
+            saveState();
+            renderManageList();
+            renderMenu();
+          }
+        });
+
+        /* Глобальный поиск */
+        $('btn-search').addEventListener('click', openSearchModal);
+        $('close-search').addEventListener('click', () => $('search-modal').classList.remove('open'));
+        $('search-modal').addEventListener('click', (e) => {
+          if (e.target === $('search-modal')) $('search-modal').classList.remove('open');
+        });
+        $('inp-global-search').addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+        /* Диспетчер задач */
+        $('close-task-switcher').addEventListener('click', () => $('task-switcher-modal').classList.remove('open'));
+        $('task-switcher-modal').addEventListener('click', (e) => {
+          if (e.target === $('task-switcher-modal')) $('task-switcher-modal').classList.remove('open');
+        });
+        $('btn-close-all-tasks').addEventListener('click', () => {
+          closeAllBlockWindows();
+          $('task-switcher-modal').classList.remove('open');
+          showToast('Все окна закрыты');
+        });
+
+        /* Быстрые действия и перемещение */
+        $('close-action-sheet').addEventListener('click', closeActionSheet);
+        $('action-sheet-modal').addEventListener('click', (e) => {
+          if (e.target === $('action-sheet-modal')) closeActionSheet();
+        });
+
+        const closeMoveModal = () => {
+          $('move-target-modal').classList.remove('open');
+          moveTargetItemId = null;
+        };
+        $('close-move-target').addEventListener('click', closeMoveModal);
+        $('btn-cancel-move').addEventListener('click', closeMoveModal);
+        $('move-target-modal').addEventListener('click', (e) => {
+          if (e.target === $('move-target-modal')) closeMoveModal();
+        });
+        $('btn-confirm-move').addEventListener('click', () => {
+          const item = state.items.find((it) => it.id === moveTargetItemId);
+          if (item) {
+            const newParent = $('move-target-select').value || null;
+            if (item.type === 'category' && (newParent === item.id || getDescendantIds(item.id).has(newParent))) {
+              showToast('Нельзя переместить папку саму в себя');
+              return;
+            }
+            item.parentId = newParent;
+            saveState();
+            if ($('settings-modal').classList.contains('open')) renderManageList();
+            renderMenu();
+            showToast('Перемещено');
+          }
+          closeMoveModal();
+        });
 
         /* Настройки */
         $('btn-settings').addEventListener('click', () => {
@@ -3546,7 +5781,33 @@ ${code}
         $('btn-quick-theme').addEventListener('click', () => cycleTheme(true));
         $('btn-workspace-theme').addEventListener('click', () => cycleTheme(true));
 
-        /* Неоновая подсветка: ползунок цвета и яркости */
+        /* Обои и стекло */
+        $('btn-upload-wallpaper').addEventListener('click', () => $('file-wallpaper-input').click());
+        $('file-wallpaper-input').addEventListener('change', (e) => {
+          processImageFile(e.target.files[0], 1280, true, (dataUrl, msg) => {
+            state.settings.wallpaperImage = dataUrl;
+            state.settings.wallpaper = 'custom';
+            renderWallpaperPresets();
+            applySettings();
+            saveState();
+            showToast(msg);
+          });
+          e.target.value = '';
+        });
+
+        $('inp-show-statusbar').addEventListener('change', (e) => {
+          state.settings.showStatusBar = e.target.checked;
+          applySettings();
+          saveState();
+        });
+
+        $('inp-show-dock').addEventListener('change', (e) => {
+          state.settings.showDock = e.target.checked;
+          applySettings();
+          saveState();
+        });
+
+        /* Неоновая подсветка */
         $('inp-neon-hue').addEventListener('input', (e) => {
           state.settings.neonHue = parseInt(e.target.value, 10);
           state.settings.neonPreset = 'custom';
@@ -3568,7 +5829,7 @@ ${code}
           saveState();
         });
 
-        /* Переключатели стиля главного меню и стиля внутри категорий */
+        /* Переключатели стиля */
         const setMenuStyle = (mode) => {
           state.settings.menuStyle = mode;
           syncSettingsControls();
@@ -3608,7 +5869,7 @@ ${code}
           saveState();
         });
 
-        /* Инлайн-редактирование заголовка (главного меню или открытой категории) */
+        /* Инлайн-редактирование заголовка */
         const startEditMenuTitle = () => {
           const disp = $('menu-title-display');
           const editBtn = $('btn-edit-menu-title');
@@ -3675,6 +5936,7 @@ ${code}
         bindRange('inp-icon-size', 'lbl-icon-size', 'iconSize', 'PX');
         bindRange('inp-icon-gap-x', 'lbl-icon-gap-x', 'iconGapX', 'PX');
         bindRange('inp-icon-gap-y', 'lbl-icon-gap-y', 'iconGapY', 'PX');
+        bindRange('inp-glass-opacity', 'lbl-glass-opacity', 'glassOpacity', '%');
         bindRange('inp-radius', 'lbl-radius', 'radius', 'PX');
         bindRange('inp-shadow', 'lbl-shadow', 'shadowDepth', 'PX');
         bindRange('inp-intensity', 'lbl-intensity', 'shadowIntensity', '%');
@@ -3707,6 +5969,19 @@ ${code}
           saveState();
         });
 
+        /* Библиотека SVG-иконок */
+        $('btn-cat-svg-lib').addEventListener('click', () => openIconPicker('category'));
+        $('btn-editor-svg-lib').addEventListener('click', () => openIconPicker('item'));
+        $('close-icon-picker').addEventListener('click', () => $('icon-picker-modal').classList.remove('open'));
+        $('icon-picker-modal').addEventListener('click', (e) => {
+          if (e.target === $('icon-picker-modal')) $('icon-picker-modal').classList.remove('open');
+        });
+        $('svg-picker-color').addEventListener('input', renderSvgLibrary);
+        $('btn-svg-use-accent').addEventListener('click', () => {
+          $('svg-picker-color').value = state.settings.accent || '#007aff';
+          renderSvgLibrary();
+        });
+
         /* Редактор КАТЕГОРИИ */
         $('btn-add-category').addEventListener('click', () => openCategoryEditor(null, manageParentId));
         $('close-cat-editor').addEventListener('click', closeCategoryEditor);
@@ -3718,7 +5993,7 @@ ${code}
 
         $('btn-cat-upload-icon').addEventListener('click', () => $('file-cat-icon-input').click());
         $('file-cat-icon-input').addEventListener('change', (e) => {
-          processIconFile(e.target.files[0], (val, msg) => {
+          processImageFile(e.target.files[0], 192, false, (val, msg) => {
             catEditorIconValue = val;
             $('cat-icon-input').value = '';
             updateCatIconPreview();
@@ -3771,7 +6046,7 @@ ${code}
 
         $('btn-upload-icon').addEventListener('click', () => $('file-icon-input').click());
         $('file-icon-input').addEventListener('change', (e) => {
-          processIconFile(e.target.files[0], (val, msg) => {
+          processImageFile(e.target.files[0], 192, false, (val, msg) => {
             editorIconValue = val;
             $('editor-icon-input').value = '';
             updateEditorIconPreview();
@@ -3792,6 +6067,13 @@ ${code}
           updateEditorIconPreview();
         });
 
+        $('btn-insert-template').addEventListener('click', () => {
+          const area = $('editor-item-code');
+          if (area.value.trim() && !confirm('Заменить текущий код стартовым шаблоном блока?')) return;
+          area.value = BLOCK_TEMPLATE;
+          showToast('Шаблон вставлен');
+        });
+
         $('btn-clear-code').addEventListener('click', () => {
           $('editor-item-code').value = '';
           $('editor-item-code').focus();
@@ -3805,7 +6087,6 @@ ${code}
           reader.onload = () => {
             const html = reader.result || '';
             $('editor-item-code').value = html;
-
             const titleInput = $('editor-item-title');
             if (!titleInput.value.trim()) {
               const match = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
@@ -3846,19 +6127,41 @@ ${code}
           }
         });
 
-        /* Рабочая область */
-        $('btn-back-menu').addEventListener('click', closeBlockWorkspace);
+        $('btn-export-single-block').addEventListener('click', () => {
+          if (editingItemId) openSingleBlockExport(editingItemId);
+        });
+
+        /* Рабочая область блоков */
+        $('btn-back-menu').addEventListener('click', minimizeWorkspace);
+        $('btn-pill-menu').addEventListener('click', minimizeWorkspace);
+        $('btn-workspace-tasks').addEventListener('click', openTaskSwitcher);
+        $('btn-pill-tasks').addEventListener('click', openTaskSwitcher);
         $('btn-reload-block').addEventListener('click', () => {
-          if (activeBlockId) {
-            flushActiveBlock();
-            launchBlock(activeBlockId);
-          }
+          if (activeBlockId) reloadBlockWindow(activeBlockId);
         });
         $('btn-edit-active-block').addEventListener('click', () => {
           if (activeBlockId) {
-            flushActiveBlock();
+            flushBlockWindow(activeBlockId);
             openItemEditor(activeBlockId);
           }
+        });
+        $('btn-close-active-block').addEventListener('click', () => {
+          if (activeBlockId) closeBlockWindow(activeBlockId);
+        });
+        $('btn-pill-close').addEventListener('click', () => {
+          if (activeBlockId) closeBlockWindow(activeBlockId);
+        });
+
+        $('btn-workspace-errors').addEventListener('click', openErrorConsole);
+        $('close-error-console').addEventListener('click', () => $('error-console-modal').classList.remove('open'));
+        $('error-console-modal').addEventListener('click', (e) => {
+          if (e.target === $('error-console-modal')) $('error-console-modal').classList.remove('open');
+        });
+        $('btn-clear-error-log').addEventListener('click', () => {
+          const win = openWindows.find((w) => w.id === activeBlockId);
+          if (win) win.errors = [];
+          updateActiveWindowErrorUi();
+          $('error-console-modal').classList.remove('open');
         });
 
         /* Экспорт / Импорт / Сброс */
@@ -3881,7 +6184,6 @@ ${code}
           $('import-json-text').value = '';
           $('import-modal').classList.add('open');
         });
-
         $('close-import').addEventListener('click', () => $('import-modal').classList.remove('open'));
         $('btn-cancel-import').addEventListener('click', () => $('import-modal').classList.remove('open'));
         $('import-modal').addEventListener('click', (e) => {
@@ -3901,12 +6203,28 @@ ${code}
         $('btn-apply-import').addEventListener('click', () => {
           try {
             const parsed = JSON.parse($('import-json-text').value);
-            if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
-            if (Array.isArray(parsed.items)) state.items = parsed.items;
-            if (parsed.blockData && typeof parsed.blockData === 'object') state.blockData = parsed.blockData;
-            if (typeof parsed.passwordHash === 'string') state.passwordHash = parsed.passwordHash;
+            if (parsed && parsed.menuBlockExport && parsed.item) {
+              const imported = parsed.item;
+              const newId = 'blk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+              const activeCat = getActiveCategory();
+              imported.id = newId;
+              imported.type = 'block';
+              imported.parentId = $('settings-modal').classList.contains('open') ? manageParentId : (activeCat ? activeCat.id : null);
+              state.items.push(imported);
+              if (parsed.blockData) state.blockData[newId] = parsed.blockData;
+              saveState();
+              if ($('settings-modal').classList.contains('open')) renderManageList();
+              renderMenu();
+              $('import-modal').classList.remove('open');
+              showToast(`Блок «${imported.title}» импортирован`);
+              return;
+            }
+
+            closeAllBlockWindows();
+            applyParsedState(parsed);
             navStack = [];
             manageParentId = null;
+            unlockedVaultIds.clear();
             normalizeItemsIntegrity();
             saveState();
             applySettings();
@@ -3922,7 +6240,9 @@ ${code}
 
         $('btn-reset-ui').addEventListener('click', () => {
           if (confirm('Сбросить настройки внешнего вида на стандартные? (Категории, пункты и данные блоков сохранятся)')) {
-            state.settings = { ...DEFAULT_SETTINGS };
+            const savedPinned = state.settings.pinnedIds || [];
+            const savedLockMode = state.settings.lockMode || 'password';
+            state.settings = { ...DEFAULT_SETTINGS, pinnedIds: savedPinned, lockMode: savedLockMode };
             saveState();
             applySettings();
             syncSettingsControls();
@@ -3931,8 +6251,24 @@ ${code}
           }
         });
 
-        /* Пароль и блокировка */
+        /* Пароль, PIN и Сейф */
+        let setupLockMode = 'password';
+        const syncPwdModeUi = () => {
+          $('lockmode-btn-password').classList.toggle('active', setupLockMode === 'password');
+          $('lockmode-btn-pin').classList.toggle('active', setupLockMode === 'pin');
+          const isPin = setupLockMode === 'pin';
+          $('inp-new-password').inputMode = isPin ? 'numeric' : 'text';
+          $('inp-confirm-password').inputMode = isPin ? 'numeric' : 'text';
+          $('inp-new-password').placeholder = isPin ? 'PIN-код (4–6 цифр)' : 'Пароль';
+          $('inp-confirm-password').placeholder = isPin ? 'Повторите PIN-код' : 'Повторите пароль';
+        };
+
+        $('lockmode-btn-password').addEventListener('click', () => { setupLockMode = 'password'; syncPwdModeUi(); });
+        $('lockmode-btn-pin').addEventListener('click', () => { setupLockMode = 'pin'; syncPwdModeUi(); });
+
         $('btn-password').addEventListener('click', () => {
+          setupLockMode = state.settings.lockMode || 'password';
+          syncPwdModeUi();
           $('inp-new-password').value = '';
           $('inp-confirm-password').value = '';
           $('pwd-setup-error').textContent = '';
@@ -3949,7 +6285,6 @@ ${code}
 
         $('inp-new-password').addEventListener('input', () => { $('pwd-setup-error').textContent = ''; });
         $('inp-confirm-password').addEventListener('input', () => { $('pwd-setup-error').textContent = ''; });
-
         $('inp-new-password').addEventListener('keydown', (e) => {
           if (e.key === 'Enter') $('inp-confirm-password').focus();
         });
@@ -3960,31 +6295,54 @@ ${code}
         $('btn-save-password').addEventListener('click', () => {
           const pwd = $('inp-new-password').value;
           const pwd2 = $('inp-confirm-password').value;
-          if (!pwd && !pwd2) { closePwdModal(); return; }
+          if (!pwd && !pwd2) {
+            state.settings.lockMode = setupLockMode;
+            saveState();
+            closePwdModal();
+            return;
+          }
+          if (setupLockMode === 'pin' && !/^\d{4,8}$/.test(pwd)) {
+            $('pwd-setup-error').textContent = 'PIN должен состоять из 4–8 цифр!';
+            return;
+          }
           if (pwd !== pwd2) {
-            $('pwd-setup-error').textContent = 'Пароли не совпадают!';
+            $('pwd-setup-error').textContent = 'Коды не совпадают!';
             $('inp-confirm-password').select();
             return;
           }
-          state.passwordHash = simpleHash(pwd);
+          state.settings.lockMode = setupLockMode;
+          state.passwordHash = hashPassword(pwd);
           saveState();
           applySettings();
           closePwdModal();
-          showToast('Пароль установлен');
+          showToast(setupLockMode === 'pin' ? 'PIN-код установлен' : 'Пароль установлен');
         });
 
         $('btn-remove-password').addEventListener('click', () => {
           state.passwordHash = '';
+          unlockedVaultIds.clear();
           saveState();
           applySettings();
+          renderMenu();
           closePwdModal();
-          showToast('Пароль удалён');
+          showToast('Защита удалена');
         });
 
         $('btn-lock-now').addEventListener('click', () => {
+          unlockedVaultIds.clear();
           closePwdModal();
           $('settings-modal').classList.remove('open');
+          renderMenu();
           showLockScreen();
+        });
+
+        $('btn-vault-unlock').addEventListener('click', tryVaultUnlock);
+        $('btn-vault-cancel').addEventListener('click', () => {
+          $('vault-modal').classList.remove('open');
+          pendingVaultCallback = null;
+        });
+        $('inp-vault-password').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') tryVaultUnlock();
         });
 
         $('btn-unlock').addEventListener('click', tryUnlock);
@@ -3992,62 +6350,204 @@ ${code}
           if (e.key === 'Enter') tryUnlock();
         });
 
-        /* Клавиша Escape: закрытие модальных окон или выход из категории */
-        window.addEventListener('keydown', (e) => {
-          if (e.key !== 'Escape') return;
-          if ($('item-editor-modal').classList.contains('open')) { closeItemEditor(); return; }
-          if ($('category-editor-modal').classList.contains('open')) { closeCategoryEditor(); return; }
-          if ($('export-modal').classList.contains('open')) { $('export-modal').classList.remove('open'); return; }
-          if ($('import-modal').classList.contains('open')) { $('import-modal').classList.remove('open'); return; }
-          if ($('password-modal').classList.contains('open')) { closePwdModal(); return; }
-          if ($('settings-modal').classList.contains('open')) { $('settings-modal').classList.remove('open'); return; }
-          if (!$('block-workspace').classList.contains('open') && navStack.length > 0 && document.activeElement !== $('menu-title-inline')) {
+        /* Навигация "Назад" (Escape, Cordova backbutton, свайп от левого края) */
+        const handleBackAction = (isHardwareBack = false) => {
+          const modalIds = [
+            'error-console-modal', 'icon-picker-modal', 'item-editor-modal', 'category-editor-modal',
+            'move-target-modal', 'action-sheet-modal', 'task-switcher-modal', 'search-modal',
+            'export-modal', 'import-modal', 'vault-modal', 'password-modal', 'settings-modal'
+          ];
+          for (let i = 0; i < modalIds.length; i++) {
+            const m = $(modalIds[i]);
+            if (m && m.classList.contains('open')) {
+              m.classList.remove('open');
+              return true;
+            }
+          }
+          if ($('block-workspace').classList.contains('open')) {
+            minimizeWorkspace();
+            return true;
+          }
+          if (navStack.length > 0 && document.activeElement !== $('menu-title-inline')) {
             exitCategory();
+            return true;
+          }
+          if (isHardwareBack && navigator.app && typeof navigator.app.exitApp === 'function') {
+            const now = Date.now();
+            if (now - lastBackTap < 2000) {
+              flushAllOpenBlocks();
+              navigator.app.exitApp();
+            } else {
+              lastBackTap = now;
+              showToast('Нажмите «Назад» ещё раз для выхода');
+            }
+            return true;
+          }
+          return false;
+        };
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') handleBackAction(false);
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openSearchModal();
           }
         });
 
-        /* Приём автосохранения и команд от открытых блоков */
+        document.addEventListener('deviceready', () => {
+          document.addEventListener('backbutton', (e) => {
+            if ($('lock-screen').classList.contains('active')) return;
+            e.preventDefault();
+            handleBackAction(true);
+          }, false);
+        }, false);
+
+        /* Свайп от левого края для возврата */
+        let swipeX0 = 0, swipeY0 = 0, trackingSwipe = false;
+        document.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          if (t.clientX <= 24) {
+            trackingSwipe = true;
+            swipeX0 = t.clientX;
+            swipeY0 = t.clientY;
+          } else {
+            trackingSwipe = false;
+          }
+        }, { passive: true });
+
+        document.addEventListener('touchend', (e) => {
+          if (!trackingSwipe || e.changedTouches.length !== 1) return;
+          trackingSwipe = false;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - swipeX0;
+          const dy = Math.abs(t.clientY - swipeY0);
+          if (dx > 75 && dy < 55 && !$('lock-screen').classList.contains('active')) {
+            handleBackAction(false);
+          }
+        }, { passive: true });
+
+        /* Приём сообщений от открытых блоков */
         window.addEventListener('message', (e) => {
           if (!e.data) return;
           if (e.data.type === 'close-block') {
-            closeBlockWorkspace();
+            if (activeBlockId) closeBlockWindow(activeBlockId);
           } else if (e.data.type === 'block-autosave' && e.data.blockId) {
             state.blockData[e.data.blockId] = e.data.data;
             saveState();
+          } else if (e.data.type === 'block-badge' && e.data.blockId) {
+            const item = state.items.find((it) => it.id === e.data.blockId);
+            if (item) {
+              item.badge = e.data.badge || '';
+              saveState();
+              renderMenu();
+              renderDock();
+            }
+          } else if (e.data.type === 'block-status' && e.data.blockId) {
+            const item = state.items.find((it) => it.id === e.data.blockId);
+            if (item) {
+              item.statusText = e.data.statusText || '';
+              saveState();
+              renderMenu();
+            }
+          } else if (e.data.type === 'block-error' && e.data.blockId) {
+            const win = openWindows.find((w) => w.id === e.data.blockId);
+            if (win) {
+              win.errors.push(e.data.message || 'Ошибка скрипта');
+              if (win.errors.length > 30) win.errors.shift();
+              if (activeBlockId === win.id) updateActiveWindowErrorUi();
+            }
+          } else if (e.data.type === 'shared-state-set' && e.data.key) {
+            if (!state.sharedData) state.sharedData = {};
+            state.sharedData[e.data.key] = e.data.val;
+            saveState();
+            openWindows.forEach((w) => {
+              if (w.iframe && w.iframe.contentWindow) {
+                try { w.iframe.contentWindow.postMessage({ type: 'shared-state-sync', shared: state.sharedData }, '*'); } catch (_) {}
+              }
+            });
+          } else if (e.data.type === 'shared-state-remove' && e.data.key) {
+            if (state.sharedData) delete state.sharedData[e.data.key];
+            saveState();
+            openWindows.forEach((w) => {
+              if (w.iframe && w.iframe.contentWindow) {
+                try { w.iframe.contentWindow.postMessage({ type: 'shared-state-sync', shared: state.sharedData || {} }, '*'); } catch (_) {}
+              }
+            });
           }
         });
 
-        window.addEventListener('pagehide', flushActiveBlock);
-        window.addEventListener('beforeunload', flushActiveBlock);
+        window.addEventListener('online', updateStatusBar);
+        window.addEventListener('offline', updateStatusBar);
+        window.addEventListener('pagehide', flushAllOpenBlocks);
+        window.addEventListener('beforeunload', flushAllOpenBlocks);
+        setInterval(updateStatusBar, 15000);
       }
 
+      let lockPinBuffer = '';
       function showLockScreen() {
-        $('inp-unlock-password').value = '';
+        const isPin = state.settings.lockMode === 'pin';
         $('lock-error').textContent = '';
+        lockPinBuffer = '';
+        $('lock-screen-desc').textContent = isPin ? 'ВВЕДИТЕ PIN-КОД ДЛЯ ДОСТУПА:' : 'ВВЕДИТЕ ПАРОЛЬ ДЛЯ ДОСТУПА:';
+        $('lock-text-box').style.display = isPin ? 'none' : 'block';
+        $('lock-pin-box').style.display = isPin ? 'flex' : 'none';
+        $('btn-unlock').style.display = isPin ? 'none' : '';
+
+        if (isPin) {
+          renderPinDots('lock-pin-dots', 0);
+          buildPinPad(
+            'lock-pin-pad',
+            (d) => {
+              if (lockPinBuffer.length < 8) {
+                lockPinBuffer += d;
+                renderPinDots('lock-pin-dots', lockPinBuffer.length);
+                $('lock-error').textContent = '';
+              }
+            },
+            () => {
+              lockPinBuffer = lockPinBuffer.slice(0, -1);
+              renderPinDots('lock-pin-dots', lockPinBuffer.length);
+            },
+            tryUnlock
+          );
+        } else {
+          $('inp-unlock-password').value = '';
+        }
+
         $('lock-screen').classList.add('active');
-        setTimeout(() => $('inp-unlock-password').focus(), 60);
+        if (!isPin) setTimeout(() => $('inp-unlock-password').focus(), 60);
       }
 
       function tryUnlock() {
-        const pwd = $('inp-unlock-password').value;
-        if (simpleHash(pwd) === state.passwordHash) {
+        const isPin = state.settings.lockMode === 'pin';
+        const pwd = isPin ? lockPinBuffer : $('inp-unlock-password').value;
+        if (verifyPassword(pwd, state.passwordHash)) {
           $('lock-screen').classList.remove('active');
           $('lock-error').textContent = '';
         } else {
-          $('lock-error').textContent = 'Неверный пароль';
-          $('inp-unlock-password').select();
+          $('lock-error').textContent = isPin ? 'Неверный PIN-код' : 'Неверный пароль';
+          if (isPin) {
+            lockPinBuffer = '';
+            renderPinDots('lock-pin-dots', 0);
+          } else {
+            $('inp-unlock-password').select();
+          }
         }
       }
 
       /* Инициализация */
-      loadState();
-      applySettings();
-      renderMenu();
-      bindEvents();
+      (async function init() {
+        await loadState();
+        applySettings();
+        renderMenu();
+        bindEvents();
+        initFloatingPillDrag();
 
-      if (state.passwordHash) {
-        showLockScreen();
-      }
+        if (state.passwordHash) {
+          showLockScreen();
+        }
+      })();
     })();
   </script>
 </body>
